@@ -1,0 +1,77 @@
+{
+    "train_number": "47201",
+    "start_station": "FALAKNUMA",
+    "start_station_code": "FM",
+    "end_station": "HYDERABAD",
+    "end_station_code": "HYB",
+    "route_stations": [
+        {
+            "station_name": "FALAKNUMA",
+            "station_code": "FM"
+        },
+        {
+            "station_name": "HUPPUGUDA",
+            "station_code": "HPG"
+        },
+        {
+            "station_name": "YAKUTPURA",
+            "station_code": "YKA"
+        },
+        {
+            "station_name": "DADIRPURA",
+            "station_code": "DQR"
+        },
+        {
+            "station_name": "MALAKPET",
+            "station_code": "MXT"
+        },
+        {
+            "station_name": "KACHEGUDA",
+            "station_code": "KCG"
+        },
+        {
+            "station_name": "VIDYANAGAR",
+            "station_code": "VAR"
+        },
+        {
+            "station_name": "JAMAI OSMANIA",
+            "station_code": "JOO"
+        },
+        {
+            "station_name": "ARTS COLLEGE",
+            "station_code": "ATC"
+        },
+        {
+            "station_name": "SITAFALMANDI",
+            "station_code": "STPD"
+        },
+        {
+            "station_name": "SECUNDERABAD",
+            "station_code": "SC"
+        },
+        {
+            "station_name": "JAMES STRET",
+            "station_code": "JET"
+        },
+        {
+            "station_name": "SANJEEVAIAH PARK",
+            "station_code": "SJVP"
+        },
+        {
+            "station_name": "NECKLACE ROAD",
+            "station_code": "NLRD"
+        },
+        {
+            "station_name": "KHAIRATABAD",
+            "station_code": "KQD"
+        },
+        {
+            "station_name": "LAKDIKAPUL",
+            "station_code": "LKPL"
+        },
+        {
+            "station_name": "HYDERABAD",
+            "station_code": "HYB"
+        }
+    ]
+}

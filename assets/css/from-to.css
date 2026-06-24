@@ -1,0 +1,90 @@
+/* ==========================================================================
+   From-To Search Results Sub-header Styles
+   ========================================================================== */
+.station-info-header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 12px 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(177, 31, 129, 0.1);
+  position: sticky;
+  top: 57px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 15px rgba(177, 31, 129, 0.05);
+}
+
+.station-name {
+  font-weight: 700;
+  color: var(--primary-color);
+  font-size: 14px;
+  background: rgba(177, 31, 129, 0.04);
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(177, 31, 129, 0.12);
+  box-shadow: var(--shadow-sm);
+  letter-spacing: 0.3px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.station-name:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  background: rgba(177, 31, 129, 0.08);
+}
+
+.station-divider-icon {
+  color: var(--primary-color);
+  font-size: 16px;
+  filter: drop-shadow(0 2px 4px rgba(177, 31, 129, 0.2));
+  animation: arrowPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes arrowPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Table Specific Polish
+   ========================================================================== */
+.results-table {
+  margin-bottom: 0;
+}
+
+.loading-cell {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.loading-spinner-small {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(177, 31, 129, 0.1);
+  border-top: 2px solid var(--primary-color);
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  animation: spin 0.8s linear infinite;
+}
+
+#table_data_hide {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}

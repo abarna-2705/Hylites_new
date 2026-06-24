@@ -1,0 +1,37 @@
+{
+    "train_number": "47206",
+    "start_station": "SECUNDERABAD",
+    "start_station_code": "SC",
+    "end_station": "HYDERABAD",
+    "end_station_code": "HYB",
+    "route_stations": [
+        {
+            "station_name": "SECUNDERABAD",
+            "station_code": "SC"
+        },
+        {
+            "station_name": "JAMES STRET",
+            "station_code": "JET"
+        },
+        {
+            "station_name": "SANJEEVAIAH PARK",
+            "station_code": "SJVP"
+        },
+        {
+            "station_name": "NECKLACE ROAD",
+            "station_code": "NLRD"
+        },
+        {
+            "station_name": "KHAIRATABAD",
+            "station_code": "KQD"
+        },
+        {
+            "station_name": "LAKDIKAPUL",
+            "station_code": "LKPL"
+        },
+        {
+            "station_name": "HYDERABAD",
+            "station_code": "HYB"
+        }
+    ]
+}

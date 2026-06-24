@@ -1,0 +1,453 @@
+/* ==========================================================================
+   📰 RAILWAY FEEDS PAGE STYLING (Theme-Aware, High-Fidelity)
+   ========================================================================== */
+
+/* Feeds Scroller Container */
+.feeds-scroller {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-bottom: 80px; /* Space for bottom nav */
+}
+
+/* 🎇 Bulletins Hero Banner */
+.feeds-hero {
+    background: var(--primary-gradient);
+    border-radius: 16px;
+    margin: 15px;
+    padding: 24px 20px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.feeds-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.hero-icon-container {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px auto;
+    font-size: 28px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.feeds-hero h2 {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.feeds-hero p {
+    margin: 0 0 14px 0;
+    font-size: 13px;
+    opacity: 0.9;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.last-updated-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.last-updated-chip i {
+    animation: rotateClock 4s linear infinite;
+}
+
+@keyframes rotateClock {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 🎛️ Horizontal Filter Pills */
+.filter-section {
+    display: flex;
+    gap: 8px;
+    padding: 0 15px 15px 15px;
+    overflow-x: auto;
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+    -ms-overflow-style: none; /* Hide scrollbar for IE/Edge */
+}
+
+.filter-section::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome/Safari */
+}
+
+.filter-btn {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border: 2px solid rgba(var(--row-glow-rgb, 184, 28, 129), 0.2);
+    background: var(--card-bg, #ffffff);
+    color: var(--text-muted, #555555);
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary-color, #b81c81);
+    color: var(--primary-color, #b81c81);
+}
+
+.filter-btn.active {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    border-color: var(--primary-color, #b81c81);
+    box-shadow: var(--shadow-md);
+}
+
+/* 📄 Feeds Grid Container */
+.feeds-container {
+    padding: 0 15px 15px 15px;
+}
+
+/* 📰 Premium News Card Widget */
+.feed-card {
+    background: var(--card-bg, #ffffff);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(var(--row-glow-rgb, 184, 28, 129), 0.08);
+    border-left: 5px solid var(--primary-color, #b81c81);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: slideInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.feed-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Category borders mapping */
+.feed-card[data-category="updates"] {
+    border-left-color: #10b981; /* Green */
+}
+
+.feed-card[data-category="schemes"] {
+    border-left-color: #3b82f6; /* Blue */
+}
+
+.feed-card[data-category="safety"] {
+    border-left-color: #f59e0b; /* Orange */
+}
+
+/* Card Header Components */
+.feed-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.feed-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(var(--row-glow-rgb, 184, 28, 129), 0.08);
+    color: var(--primary-color, #b81c81);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+/* Category-specific icon backings */
+.feed-card[data-category="updates"] .feed-icon {
+    background: rgba(16, 185, 129, 0.08);
+    color: #10b981;
+}
+
+.feed-card[data-category="schemes"] .feed-icon {
+    background: rgba(59, 130, 246, 0.08);
+    color: #3b82f6;
+}
+
+.feed-card[data-category="safety"] .feed-icon {
+    background: rgba(245, 158, 11, 0.08);
+    color: #f59e0b;
+}
+
+.feed-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.feed-category {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(var(--row-glow-rgb, 184, 28, 129), 0.08);
+    color: var(--primary-color, #b81c81);
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    letter-spacing: 0.3px;
+}
+
+.feed-card[data-category="updates"] .feed-category {
+    background: rgba(16, 185, 129, 0.08);
+    color: #059669;
+}
+
+.feed-card[data-category="schemes"] .feed-category {
+    background: rgba(59, 130, 246, 0.08);
+    color: #2563eb;
+}
+
+.feed-card[data-category="safety"] .feed-category {
+    background: rgba(245, 158, 11, 0.08);
+    color: #d97706;
+}
+
+.feed-date {
+    font-size: 11px;
+    color: var(--text-muted, #555555);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Card Titles & Text content */
+.feed-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-main, #000000);
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+}
+
+.feed-description {
+    font-size: 12px;
+    color: var(--text-muted, #555555);
+    line-height: 1.5;
+    margin: 0 0 14px 0;
+}
+
+/* Card Footer Components */
+.feed-source {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid rgba(var(--row-glow-rgb, 184, 28, 129), 0.06);
+}
+
+.source-name {
+    font-size: 11px;
+    color: var(--text-muted, #555555);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.read-more-btn {
+    padding: 6px 14px;
+    background: transparent;
+    color: var(--primary-color, #b81c81);
+    border: 1.5px solid var(--primary-color, #b81c81);
+    border-radius: 20px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.read-more-btn:hover, .read-more-btn:active {
+    background: var(--primary-color, #b81c81);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+}
+
+/* 🔄 Skeleton Loading Animation */
+.feed-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    color: var(--text-muted, #555555);
+    text-align: center;
+}
+
+.feed-loading p {
+    margin: 15px 0 0 0;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+/* ❌ Branded No Data Error Card */
+.no-data-message {
+    background: var(--card-bg, #ffffff);
+    border-radius: 16px;
+    margin: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(var(--row-glow-rgb, 184, 28, 129), 0.08);
+    animation: slideInUp 0.5s ease forwards;
+}
+
+.error-badge-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(var(--row-glow-rgb, 184, 28, 129), 0.1);
+    color: var(--primary-color, #b81c81);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 16px auto;
+}
+
+.no-data-message h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main, #000000);
+}
+
+.no-data-message p {
+    margin: 0 0 20px 0;
+    font-size: 12px;
+    color: var(--text-muted, #555555);
+    line-height: 1.5;
+}
+
+.retry-btn {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.retry-btn:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   🌌 Slate Carbon Theme Specific Overrides (Dark Mode)
+   ========================================================================== */
+body.theme-carbon .filter-btn {
+    border-color: #334155 !important;
+    background: #1e293b !important;
+    color: #94a3b8 !important;
+}
+
+body.theme-carbon .filter-btn:hover {
+    border-color: var(--primary-color, #1770da) !important;
+    color: #ffffff !important;
+}
+
+body.theme-carbon .filter-btn.active {
+    color: #ffffff !important;
+    background: var(--primary-gradient) !important;
+}
+
+body.theme-carbon .feed-card {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+}
+
+body.theme-carbon .feed-card[data-category="updates"] { border-left-color: #10b981 !important; }
+body.theme-carbon .feed-card[data-category="schemes"] { border-left-color: #3b82f6 !important; }
+body.theme-carbon .feed-card[data-category="safety"] { border-left-color: #f59e0b !important; }
+
+body.theme-carbon .feed-icon {
+    background: rgba(30, 41, 59, 0.8) !important;
+}
+
+body.theme-carbon .feed-source {
+    border-top: 1px solid #334155 !important;
+}
+
+body.theme-carbon .read-more-btn {
+    color: #67e8f9 !important;
+    border-color: #67e8f9 !important;
+}
+
+body.theme-carbon .read-more-btn:hover,
+body.theme-carbon .read-more-btn:active {
+    background: #67e8f9 !important;
+    color: #0f172a !important;
+}
+
+body.theme-carbon .no-data-message {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+}
+
+body.theme-carbon .error-badge-icon {
+    background: rgba(6, 182, 212, 0.1) !important;
+    color: #67e8f9 !important;
+}
+
+/* Animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

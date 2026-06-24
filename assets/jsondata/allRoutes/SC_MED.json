@@ -1,0 +1,65 @@
+{
+    "train_number": "47245",
+    "start_station": "SECUNDERBAD",
+    "start_station_code": "SC",
+    "end_station": "MEDCHAL",
+    "end_station_code": "MED",
+    "route_stations": [
+        {
+            "station_name": "SECUNDERBAD",
+            "station_code": "SC"
+        },
+        {
+            "station_name": "LALLAGUDA GATE",
+            "station_code": "LGDH"
+        },
+        {
+            "station_name": "MALKAJGIRI",
+            "station_code": "MJF"
+        },
+        {
+            "station_name": "DAYANANDNAGAR",
+            "station_code": "DYE"
+        },
+        {
+            "station_name": "SAFILGUDA",
+            "station_code": "SFX"
+        },
+        {
+            "station_name": "R.K.PURAM",
+            "station_code": "RKO"
+        },
+        {
+            "station_name": "AMMUGUDA",
+            "station_code": "AMQ"
+        },
+        {
+            "station_name": "CAVALRY BARACKS",
+            "station_code": "CVB"
+        },
+        {
+            "station_name": "ALWAL",
+            "station_code": "ALW"
+        },
+        {
+            "station_name": "BOLARUM BAZAR",
+            "station_code": "BOZ"
+        },
+        {
+            "station_name": "BOLARUM",
+            "station_code": "BMO"
+        },
+        {
+            "station_name": "GUNDLA POCHAMPALLI",
+            "station_code": "GDPL"
+        },
+        {
+            "station_name": "GOWDAVALLI",
+            "station_code": "GWV"
+        },
+        {
+            "station_name": "MEDCHAL",
+            "station_code": "MED"
+        }
+    ]
+}

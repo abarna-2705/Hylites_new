@@ -1,0 +1,25 @@
+{
+    "train_number": "12628",
+    "start_station": "New Delhi",
+    "start_station_code": "NDLS",
+    "end_station": "Sanjeeviah park",
+    "end_station_code": "SJVP",
+    "route_stations": [
+        {
+            "station_name": "New Delhi",
+            "station_code": "NDLS"
+        },
+        {
+            "station_name": "CHANDA NAGAR",
+            "station_code": "CDNR"
+        },
+        {
+            "station_name": "BUDVEL",
+            "station_code": "BDVL"
+        },
+        {
+            "station_name": "Sanjeeviah park",
+            "station_code": "SJVP"
+        }
+    ]
+}

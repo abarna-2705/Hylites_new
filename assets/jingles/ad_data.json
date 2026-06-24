@@ -1,0 +1,12 @@
+{
+    "video1.webm": {
+        "active": true,
+        "max_views": 10,
+        "current_views": 3
+    },
+    "video2.webm": {
+        "active": true,
+        "max_views": 10,
+        "current_views": 0
+    }
+}

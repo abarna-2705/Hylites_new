@@ -1,0 +1,69 @@
+{
+    "train_number": "47254",
+    "start_station": "RAMACHANDRAPURAM",
+    "start_station_code": "RCPT",
+    "end_station": "GHATKESAR",
+    "end_station_code": "GT",
+    "route_stations": [
+        {
+            "station_name": "RAMACHANDRAPURAM TS",
+            "station_code": "RCPT"
+        },
+        {
+            "station_name": "TELAPUR",
+            "station_code": "TLPR"
+        },
+        {
+            "station_name": "LINGAMPALLI",
+            "station_code": "LPI"
+        },
+        {
+            "station_name": "CHANDA NAGAR",
+            "station_code": "CDNR"
+        },
+        {
+            "station_name": "HAFEZPET",
+            "station_code": "HFZ"
+        },
+        {
+            "station_name": "HITECH CITY",
+            "station_code": "HTCY"
+        },
+        {
+            "station_name": "BORABANDA",
+            "station_code": "BRBD"
+        },
+        {
+            "station_name": "BHARAT NAGAR",
+            "station_code": "BTNR"
+        },
+        {
+            "station_name": "FEROZGUDA",
+            "station_code": "FRZGD"
+        },
+        {
+            "station_name": "SUCHITRA CENTRE",
+            "station_code": "SACH"
+        },
+        {
+            "station_name": "BHUDEVINAGAR HALT",
+            "station_code": "BHDNG"
+        },
+        {
+            "station_name": "AMMUGUDA",
+            "station_code": "AMQ"
+        },
+        {
+            "station_name": "NANDAIGRAM HALT",
+            "station_code": "NDMH"
+        },
+        {
+            "station_name": "CHARLAPALLI",
+            "station_code": "CHZ"
+        },
+        {
+            "station_name": "GHATKESAR",
+            "station_code": "GT"
+        }
+    ]
+}
