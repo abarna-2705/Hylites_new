@@ -128,7 +128,11 @@ async function voiceSearchStations() {
                     
                     showToast(`Routing from ${fromStn.station_name} to ${toStn.station_name}...`, 'success');
                     setTimeout(() => {
+<<<<<<< HEAD
                         window.location.href = "from-to.html";
+=======
+                        window.location.href = "from-to.php";
+>>>>>>> old-repo/main
                     }, 1000);
                 } else {
                     showToast("Could not find matching route stations.", "warning");
@@ -373,7 +377,11 @@ function at_station(startStnCode, endStnCode) {
                     let platform = d.routes[routeIndex].PFNO || "-";
 
                     tableContent += `
+<<<<<<< HEAD
                         <tr style="cursor:pointer;" onclick="localStorage.setItem('trainno', '${d.details.trainnumber}'); window.location.href='trainTrack.html';">
+=======
+                        <tr style="cursor:pointer;" onclick="localStorage.setItem('trainno', '${d.details.trainnumber}'); window.location.href='trainTrack.php';">
+>>>>>>> old-repo/main
                             <td>${count + 1}</td>
                             <td style="font-weight: 600; color: var(--primary-color);">
                                 ${d.details.trainnumber}
@@ -398,7 +406,11 @@ function at_station(startStnCode, endStnCode) {
                 showStationListSelection(); // gracefully return to list selection
             } else {
                 document.getElementById("at_st_tbody").innerHTML = tableContent;
+<<<<<<< HEAD
                 document.getElementById("at_st_tab_hide").style.display = "flex";
+=======
+                document.getElementById("at_st_tab_hide").style.display = "block";
+>>>>>>> old-repo/main
             }
         }).catch(err => {
             console.error("API Call failed:", err);
@@ -449,7 +461,11 @@ function showStationListSelection() {
     const searchContainer = document.querySelector(".search-container");
     if (searchContainer) searchContainer.style.display = "flex";
     const stationList = document.getElementById("stationList");
+<<<<<<< HEAD
     if (stationList) stationList.style.display = "flex";
+=======
+    if (stationList) stationList.style.display = "block";
+>>>>>>> old-repo/main
     
     // Hide results table and warning container
     document.getElementById("at_st_tab_hide").style.display = "none";

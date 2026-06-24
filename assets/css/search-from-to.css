@@ -138,9 +138,15 @@
 }
 
 .btn-primary {
+<<<<<<< HEAD
     background: var(--primary-color);
     color: #fff;
     box-shadow: var(--shadow-lg);
+=======
+    background: linear-gradient(45deg, rgba(177, 31, 129, 1) 0%, rgba(202, 22, 131, 1) 27%, rgba(237, 90, 158, 1) 79%);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(177, 31, 129, 0.2);
+>>>>>>> old-repo/main
 }
 
 .btn-secondary {

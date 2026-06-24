@@ -1,4 +1,5 @@
 /* live-train.css */
+<<<<<<< HEAD
 
 /* Responsive Flexbox layout overrides for live trains page */
 .app-content {
@@ -16,10 +17,13 @@
   height: 100%;
 }
 
+=======
+>>>>>>> old-repo/main
 .table-wrapper {
   margin-top: 15px;
   background: linear-gradient(to bottom, #ffffff, #fafbfc);
   border-radius: 16px;
+<<<<<<< HEAD
   box-shadow: var(--shadow-xl);
   flex: 1;
   overflow-y: auto;
@@ -27,6 +31,14 @@
   overscroll-behavior-y: contain;
   animation: tableSlideIn 0.5s ease-out;
   min-height: 200px; /* Safety fallback for extremely short viewports */
+=======
+  /* box-shadow: 0 8px 24px rgba(177, 31, 129, 0.12), 0 0 0 1px rgba(177, 31, 129, 0.05) inset; */
+  box-shadow: var(--shadow-xl);
+  max-height: 450px;
+  overflow-y: auto;
+  overflow-x: auto;
+  animation: tableSlideIn 0.5s ease-out;
+>>>>>>> old-repo/main
 }
 
 @keyframes tableSlideIn {
@@ -41,6 +53,14 @@
   }
 }
 
+<<<<<<< HEAD
+=======
+/* When a video/jingle is playing, constrain the table so the video is visible */
+.jingle-active .table-wrapper {
+  height: 368px;
+}
+
+>>>>>>> old-repo/main
 table {
   width: 100%;
   border-collapse: collapse;
@@ -118,7 +138,13 @@ table tbody tr:active {
   white-space: nowrap;
 }
 
+<<<<<<< HEAD
 
+=======
+.live-train-tab {
+  display: block;
+}
+>>>>>>> old-repo/main
 
 .loading-cell {
   text-align: center;
@@ -252,7 +278,11 @@ table tbody tr:active {
 .floating-contact-btn {
   position: absolute;
   right: 18px;
+<<<<<<< HEAD
   bottom: 108px;
+=======
+  bottom: 164px;
+>>>>>>> old-repo/main
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -278,4 +308,283 @@ table tbody tr:active {
 .floating-contact-btn:active {
   transform: translateY(1px) scale(0.95);
   box-shadow: 0 2px 8px rgba(37, 211, 102, 0.2);
+<<<<<<< HEAD
+=======
+}
+
+/* route map toggle styles */
+/* Route Map Toggle Wrapper */
+.route-map-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--card-bg, #fff);
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.route-map-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted, #64748b);
+}
+
+.route-map-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-color, #b81c81);
+  background: transparent;
+  color: var(--primary-color, #b81c81);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.route-map-toggle-btn:hover {
+  background: var(--primary-color, #b81c81);
+  color: #fff;
+}
+
+/* Overlay */
+.route-map-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.route-map-overlay.active {
+  display: flex;
+}
+
+.route-map-overlay-content {
+  position: relative;
+  max-width: 95vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+}
+
+.route-map-image {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.route-map-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: background 0.2s;
+}
+
+.route-map-close-btn:hover {
+  background: var(--primary-color, #b81c81);
+}
+
+/* Controls Bar */
+.route-map-controls {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 8px;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 2;
+}
+
+.route-map-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.route-map-ctrl-btn:hover {
+  background: var(--primary-color, #b81c81);
+}
+
+.route-map-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(220, 50, 50, 0.7);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.route-map-close-btn:hover {
+  background: #dc2626;
+}
+
+/* Scrollable Image Wrapper */
+.route-map-img-wrapper {
+  overflow: auto;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  cursor: grab;
+}
+
+.route-map-img-wrapper:active {
+  cursor: grabbing;
+}
+
+.route-map-image {
+  display: block;
+  transform-origin: top center;
+  transition: transform 0.2s ease;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Women Safety Mode */
+.women-safety {
+  position: fixed;
+  right: max(18px, calc((30vw - 480px) / 2 + 10px));
+  bottom: 108px;
+  z-index: 2005;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.women-safety-toggle {
+  border: none;
+  border-radius: 999px;
+  padding: 14px;
+  background: linear-gradient(135deg, #91135f 0%, #c81f88 55%, #f04ea9 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 24px rgba(145, 19, 95, 0.36);
+}
+
+.women-safety-toggle i {
+  font-size: 20px;
+}
+
+.women-safety-panel {
+  width: min(280px, calc(100vw - 22px));
+  background: #ffffff;
+  border: 1px solid #f1d6e8;
+  border-radius: 14px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* IMPORTANT: must override display:flex when hidden attribute is set */
+.sos-share-options[hidden] {
+  display: none !important;
+}
+
+.safety-action-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: #fff4fb;
+  color: #671041;
+  text-decoration: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.safety-action-btn i {
+  min-width: 18px;
+  text-align: center;
+}
+
+.sos-share-options {
+  background: #fafafa;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sos-share-link {
+  text-decoration: none;
+  color: #243447;
+  background: #f1f5f8;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sos-flex {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width: 480px) {
+  .women-safety {
+    right: 8px;
+    bottom: 64px;
+  }
+
+  .women-safety-toggle {
+    padding: 12px;
+    font-size: 12px;
+  }
+>>>>>>> old-repo/main
 }

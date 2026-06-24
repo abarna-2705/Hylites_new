@@ -356,7 +356,11 @@
         if (whatsappSupportBtn) {
             whatsappSupportBtn.addEventListener('click', (e) => {
                 e.preventDefault();
+<<<<<<< HEAD
                 const phone = "919363411522";
+=======
+                const phone = "919176075757";
+>>>>>>> old-repo/main
                 const message = "Hi, I have a query/complaint regarding Hylites MMTS.";
                 const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
                 const waIntent = `whatsapp://send?phone=${phone}&text=${encodeURIComponent(message)}`;

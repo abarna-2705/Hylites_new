@@ -8,7 +8,11 @@ function updateCurrentTime() {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
+<<<<<<< HEAD
     hour12: false
+=======
+    hour12: true
+>>>>>>> old-repo/main
   });
   const timeEl = document.getElementById('currentTime');
   if (timeEl) {
@@ -21,7 +25,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   setInterval(() => {
     livetrain("hide");
+<<<<<<< HEAD
   }, 30000);
+=======
+  }, 5000);
+>>>>>>> old-repo/main
 
   const today = new Date();
   const dateEl = document.getElementById("todayDate");
@@ -76,7 +84,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (floatingWhatsappBtn) {
     floatingWhatsappBtn.addEventListener('click', (e) => {
       e.preventDefault();
+<<<<<<< HEAD
       const phone = "919363411522";
+=======
+      const phone = "919176075757";
+>>>>>>> old-repo/main
       const message = "Hi, I have a query/complaint regarding Hylites MMTS.";
       const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
@@ -99,6 +111,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+<<<<<<< HEAD
+=======
+
+>>>>>>> old-repo/main
 });
 
 function timeToMinutes(timeStr) {
@@ -177,7 +193,11 @@ function reinjectCancelledRows() {
   const liveTrainTabHide = document.getElementById("live_train_tab_hide");
   const noData = document.getElementById("no_data_found_live_train");
 
+<<<<<<< HEAD
   if (liveTrainTabHide) liveTrainTabHide.style.display = "flex";
+=======
+  if (liveTrainTabHide) liveTrainTabHide.style.display = "block";
+>>>>>>> old-repo/main
   if (noData) noData.innerHTML = "";
 
   const existingInjected = document.querySelectorAll('#live_train_tbody .cancelled-row-injected');
@@ -260,7 +280,11 @@ async function livetrain(tag) {
 
   if (tag === "show") {
     window.liveTrainErrorDisplayed = false;
+<<<<<<< HEAD
     liveTrainTabHide.style.display = "flex";
+=======
+    liveTrainTabHide.style.display = "block";
+>>>>>>> old-repo/main
     tbody.innerHTML = `<tr>
       <td colspan="7" style="text-align:center; padding: 30px;">
         <div class="spinner" style="width: 20px; height: 20px; border-width: 2px; border-top-color: var(--primary-color); margin: 0 auto 10px;"></div>
@@ -272,10 +296,14 @@ async function livetrain(tag) {
 
   try {
     const apiCandidates = [
+<<<<<<< HEAD
       `${window.location.origin}/api/livetrain_data.php`,
       "/api/livetrain_data.php",
       "api/livetrain_data.php",
       "./api/livetrain_data.php"
+=======
+      "api/livetrain_data.php"
+>>>>>>> old-repo/main
     ];
 
     let data = null;
@@ -332,7 +360,11 @@ async function livetrain(tag) {
     }
 
     if (matchingTrainNumber.length !== 0) {
+<<<<<<< HEAD
       liveTrainTabHide.style.display = "flex";
+=======
+      liveTrainTabHide.style.display = "block";
+>>>>>>> old-repo/main
       tbody.innerHTML = "";
       let result = 0;
       let anyCancelledTrainExists = false;
@@ -404,16 +436,33 @@ async function livetrain(tag) {
 
           tr.onclick = () => {
             localStorage.setItem("trainno", trainNumber);
+<<<<<<< HEAD
             window.location.href = "trainTrack.html";
           };
 
+=======
+            window.location.href = "trainTrack.php";
+          };
+
+          const isFav = window.userFavourites && window.userFavourites.includes(trainNumber);
+>>>>>>> old-repo/main
           tr.innerHTML = `
             <td>${result}</td>
             <td style="color:var(--primary-color); font-weight:600;">${trainNumber}</td>
             <td>${d.details.startstn} - ${d.details.endstn}</td>
             <td>${d.details.laststn}</td>
             <td>${ATValue}</td>
+<<<<<<< HEAD
             <td>${RTLTHtml}</td>
+=======
+            <td style="text-align: center;">
+              ${RTLTHtml}
+              <br>
+              <button onclick="toggleFavourite(event, this, '${trainNumber}', '${d.details.startstn} - ${d.details.endstn}')" style="background:none; border:none; color:#e44997; font-size:13px; cursor:pointer; margin-top:5px; padding:5px; outline:none;" title="${isFav ? 'Remove from Favourites' : 'Add to Favourites'}">
+                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+              </button>
+            </td>
+>>>>>>> old-repo/main
           `;
           tbody.appendChild(tr);
         }
@@ -421,11 +470,19 @@ async function livetrain(tag) {
 
       if (!anyCancelledTrainExists && !anyTerminatedTrainExists && result === 0) {
         if (window._cancelledRowsData && window._cancelledRowsData.length > 0) {
+<<<<<<< HEAD
           liveTrainTabHide.style.display = "flex";
           noData.innerHTML = "";
           reinjectCancelledRows();
         } else {
           liveTrainTabHide.style.display = "flex";
+=======
+          liveTrainTabHide.style.display = "block";
+          noData.innerHTML = "";
+          reinjectCancelledRows();
+        } else {
+          liveTrainTabHide.style.display = "block";
+>>>>>>> old-repo/main
           tbody.innerHTML = `
             <tr class="no-data-row">
               <td colspan="7"><span class="animated-no-data">Currently No Live Trains Available</span></td>
@@ -437,11 +494,19 @@ async function livetrain(tag) {
     } else {
       tbody.innerHTML = "";
       if (window._cancelledRowsData && window._cancelledRowsData.length > 0) {
+<<<<<<< HEAD
         liveTrainTabHide.style.display = "flex";
         noData.innerHTML = "";
         reinjectCancelledRows();
       } else {
         liveTrainTabHide.style.display = "flex";
+=======
+        liveTrainTabHide.style.display = "block";
+        noData.innerHTML = "";
+        reinjectCancelledRows();
+      } else {
+        liveTrainTabHide.style.display = "block";
+>>>>>>> old-repo/main
         tbody.innerHTML = `
           <tr class="no-data-row">
             <td colspan="7"><span class="animated-no-data">Currently No Live Trains Available</span></td>
@@ -452,14 +517,22 @@ async function livetrain(tag) {
     }
   } catch (error) {
     console.error("Error fetching live trains:", error);
+<<<<<<< HEAD
     liveTrainTabHide.style.display = "flex";
+=======
+    liveTrainTabHide.style.display = "block";
+>>>>>>> old-repo/main
 
     if (window.liveTrainErrorDisplayed) {
       // Avoid blinking: do not rewrite HTML if error is already showing
       return;
     }
 
+<<<<<<< HEAD
     window.liveTrainErrorDisplayed = true; 
+=======
+    window.liveTrainErrorDisplayed = true;
+>>>>>>> old-repo/main
     const isOffline = !navigator.onLine;
     let cardHTML = "";
 
@@ -485,3 +558,54 @@ async function livetrain(tag) {
     hideLoader();
   }
 }
+<<<<<<< HEAD
+=======
+
+async function toggleFavourite(event, btnElement, trainNo, fromTo) {
+  event.stopPropagation(); // Prevent row click
+
+  try {
+    const response = await fetch('api/toggle_favourite.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ train_no: trainNo, from_to: fromTo })
+    });
+
+    if (response.status === 401) {
+      alert("Please log in to add trains to your favourites.");
+      window.location.href = "login.php?redirect=" + encodeURIComponent(window.location.href);
+      return;
+    }
+
+    if (!response.ok) {
+      throw new Error("Server returned " + response.status);
+    }
+
+    const data = await response.json();
+    const icon = btnElement.querySelector('i');
+    
+    if (data.status === 'added') {
+      icon.classList.remove('fa-regular');
+      icon.classList.add('fa-solid');
+      btnElement.title = 'Remove from Favourites';
+      if (window.userFavourites && !window.userFavourites.includes(trainNo)) {
+        window.userFavourites.push(trainNo);
+      }
+    } else if (data.status === 'removed') {
+      icon.classList.remove('fa-solid');
+      icon.classList.add('fa-regular');
+      btnElement.title = 'Add to Favourites';
+      if (window.userFavourites) {
+        window.userFavourites = window.userFavourites.filter(t => t !== trainNo);
+      }
+    } else {
+      console.error(data.error);
+    }
+  } catch (err) {
+    console.error("Error toggling favourite:", err);
+    alert("Could not update favourite. Please try again.");
+  }
+}
+>>>>>>> old-repo/main

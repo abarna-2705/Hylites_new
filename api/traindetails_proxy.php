@@ -7,7 +7,12 @@
  *   filename — alphanumeric/hyphen/underscore characters followed by .txt
  *              e.g. 12345.txt
  */
+<<<<<<< HEAD
  
+=======
+
+require_once __DIR__ . '/../config/cors_handler.php';
+>>>>>>> old-repo/main
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-cache, no-store');
@@ -21,6 +26,7 @@ if (!preg_match('/^[a-zA-Z0-9_-]+\.txt$/', $filename)) {
     exit;
 }
 
+<<<<<<< HEAD
 $upstreamUrl = 'https://suburban.trackmytrain.in/config/gettraindetails.php?filename='
              . rawurlencode($filename);
 
@@ -31,10 +37,19 @@ $httpCode = 0;
 $errorMsg = '';
 
 // Attempt 1: cURL with SSL Verification
+=======
+$suburbanBase = rtrim(getenv('SURBAN_ORIGINS') ?: 'https://suburban.trackmytrain.in', '/');
+$upstreamUrl = $suburbanBase . '/config/gettraindetails.php?filename=' . rawurlencode($filename);
+
+$response = false;
+$httpCode = 0;
+
+>>>>>>> old-repo/main
 if (function_exists('curl_init')) {
     $ch = curl_init($upstreamUrl);
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
+<<<<<<< HEAD
         CURLOPT_TIMEOUT        => 12,
         CURLOPT_SSL_VERIFYPEER => true,
         CURLOPT_SSL_VERIFYHOST => 2,
@@ -65,6 +80,12 @@ if (($response === false || $httpCode === 0) && function_exists('curl_init')) {
             'Accept: application/json',
             'User-Agent: ' . $userAgent
         ],
+=======
+        CURLOPT_TIMEOUT        => 10,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+        CURLOPT_HTTPHEADER     => ['Accept: application/json'],
+>>>>>>> old-repo/main
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_MAXREDIRS      => 3,
     ]);
@@ -73,15 +94,24 @@ if (($response === false || $httpCode === 0) && function_exists('curl_init')) {
     curl_close($ch);
 }
 
+<<<<<<< HEAD
 // Attempt 3: file_get_contents with SSL Verification
+=======
+>>>>>>> old-repo/main
 if ($response === false || $httpCode >= 400 || $httpCode === 0) {
     $context = stream_context_create([
         'http' => [
             'method'        => 'GET',
+<<<<<<< HEAD
             'timeout'       => 12,
             'ignore_errors' => true,
             'header'        => "Accept: application/json\r\n" .
                                "User-Agent: " . $userAgent . "\r\n",
+=======
+            'timeout'       => 10,
+            'ignore_errors' => true,
+            'header'        => "Accept: application/json\r\n",
+>>>>>>> old-repo/main
         ],
         'ssl' => [
             'verify_peer'      => true,
@@ -104,6 +134,7 @@ if ($response === false || $httpCode >= 400 || $httpCode === 0) {
     }
 }
 
+<<<<<<< HEAD
 // Attempt 4: file_get_contents without SSL Verification
 if ($response === false || $httpCode >= 400 || $httpCode === 0) {
     $context = stream_context_create([
@@ -144,6 +175,11 @@ if ($response === false || $httpCode >= 400 || $httpCode === 0) {
             'curl_error' => $errorMsg
         ]
     ]);
+=======
+if ($response === false || $httpCode >= 400 || $httpCode === 0) {
+    http_response_code(502);
+    echo json_encode(['error' => 'Train details not available']);
+>>>>>>> old-repo/main
     exit;
 }
 

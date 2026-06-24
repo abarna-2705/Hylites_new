@@ -10,7 +10,10 @@
     display: flex;
     align-items: center;
     gap: 15px;
+<<<<<<< HEAD
     flex-shrink: 0;
+=======
+>>>>>>> old-repo/main
 }
 
 .search-box {
@@ -63,18 +66,26 @@
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     overflow: hidden;
+<<<<<<< HEAD
     flex: 1;
     display: flex;
     flex-direction: column;
+=======
+>>>>>>> old-repo/main
 }
 
 .station-list ul {
     list-style: none;
     padding: 0;
     margin: 0;
+<<<<<<< HEAD
     flex: 1;
     overflow-y: auto;
     overscroll-behavior-y: contain;
+=======
+    max-height: 500px;
+    overflow-y: auto;
+>>>>>>> old-repo/main
 }
 
 .station-list li.station {
@@ -146,11 +157,18 @@ body.theme-carbon .route:hover {
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     margin-bottom: 20px;
+<<<<<<< HEAD
     flex: 1;
     overflow-y: auto;
     overflow-x: auto;
     position: relative;
     overscroll-behavior-y: contain;
+=======
+    max-height: 450px;
+    overflow-y: auto;
+    overflow-x: auto;
+    position: relative;
+>>>>>>> old-repo/main
 }
 
 .results-table {
@@ -182,6 +200,7 @@ body.theme-carbon .route:hover {
     top: 0;
     z-index: 10;
     color: white;
+<<<<<<< HEAD
 }
 
 /* Responsive Flexbox layout overrides for live station page */
@@ -198,4 +217,6 @@ body.theme-carbon .route:hover {
   flex-direction: column;
   overflow: hidden;
   height: 100%;
+=======
+>>>>>>> old-repo/main
 }

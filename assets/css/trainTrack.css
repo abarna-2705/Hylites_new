@@ -483,7 +483,11 @@ body {
 .gps-fab {
     width: 48px;
     height: 48px;
+<<<<<<< HEAD
     background: var(--primary-gradient);
+=======
+    /* background: var(--primary-gradient); */
+>>>>>>> old-repo/main
     color: #fff;
     border: none;
     border-radius: 50%;
@@ -672,7 +676,11 @@ input:checked+.slider:before {
     position: fixed;
     top: 0;
     left: 0;
+<<<<<<< HEAD
     width: 100vw;
+=======
+    width: 100%;
+>>>>>>> old-repo/main
     height: 100vh;
     background: rgba(0, 0, 0, 0.5);
     display: none;
@@ -1009,6 +1017,11 @@ input:checked+.slider:before {
 .tracker-delay-status.early,
 .tracker-delay-status.future-start {
     color: var(--primary-color);
+<<<<<<< HEAD
+=======
+    background: rgba(var(--row-glow-rgb, 184, 28, 129), 0.12);
+    border: 1.5px solid rgba(var(--row-glow-rgb, 184, 28, 129), 0.25);
+>>>>>>> old-repo/main
 }
 
 .tracker-today-date {
@@ -1077,12 +1090,100 @@ input:checked+.slider:before {
     overflow-x: hidden;
 }
 
+<<<<<<< HEAD
 .gps-action-wrapper {
     position: absolute;
     right: 15px;
     bottom: 80px;
     display: flex;
     align-items: center;
+=======
+.gps-icon {
+    font-size: 18px;
+}
+
+/* --- Unified Action Pill (GPS + Women Safety) --- */
+.unified-action-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--primary-gradient, linear-gradient(135deg, #91135f 0%, #c81f88 55%, #f04ea9 100%));
+    border-radius: 999px;
+    /* Tall pill capsule */
+    box-shadow: var(--shadow-lg, 0 4px 12px rgba(177, 31, 129, 0.3));
+    width: 40px;
+    z-index: 101;
+    position: relative;
+    /* Anchor for panels */
+    pointer-events: auto;
+    /* Re-enable clicks */
+}
+
+/* Override GPS FAB when inside pill */
+.unified-action-pill .gps-fab.unified-pill-top {
+    position: static;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+}
+
+.unified-pill-divider {
+    width: 24px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.4);
+    margin: 0;
+}
+
+/* Override Women Safety when inside pill */
+.unified-action-pill .women-safety {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.unified-action-pill .women-safety-toggle {
+    background: transparent;
+    box-shadow: none;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    /* match the gps icon scaling if needed */
+}
+
+.unified-action-pill .women-safety-toggle i {
+    font-size: 18px;
+    /* match gps icon */
+}
+
+/* Fix Women Safety panel position when inside the unified pill */
+.unified-action-pill .women-safety-panel {
+    position: absolute;
+    right: calc(100% + 15px);
+    /* Slide out to the left of the pill */
+    bottom: 0;
+    z-index: 105;
+}
+
+/* Adjust GPS Panel relative to the new pill */
+.gps-action-wrapper {
+    position: absolute;
+    right: 15px;
+    bottom: 108px;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    /* Let children handle clicks */
+>>>>>>> old-repo/main
 }
 
 .hidden-input {
@@ -1092,8 +1193,19 @@ input:checked+.slider:before {
     position: absolute;
 }
 
+<<<<<<< HEAD
 .gps-icon {
     font-size: 18px;
+=======
+/* The GPS panel was absolute bottom:0 right:0, let's keep it but adjust its margin */
+.gps-panel {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 102;
+    margin-right: 0px;
+    /* Give room for the pill width (48px) + gap (10px) */
+>>>>>>> old-repo/main
 }
 
 .refresh-icon {
@@ -1110,4 +1222,58 @@ input:checked+.slider:before {
 
 #inside-train-toggle:checked~.slider-dot {
     transform: translateX(18px);
+<<<<<<< HEAD
+=======
+}
+
+/* ── Weather Badge ───────────────────────────────────────────────────────── */
+.weather-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: rgba(var(--row-glow-rgb, 184, 28, 129), 0.06);
+    border: 1px solid rgba(var(--row-glow-rgb, 184, 28, 129), 0.15);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 6px 0 2px;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.weather-icon {
+    color: var(--primary-color);
+    font-size: 13px;
+}
+
+.weather-temp {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.weather-label {
+    color: var(--text-muted);
+}
+
+.weather-stn {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.weather-wind {
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+.weather-wind i {
+    font-size: 10px;
+}
+
+body.theme-carbon .weather-badge {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+>>>>>>> old-repo/main
 }

@@ -1,7 +1,11 @@
 import re
 from bs4 import BeautifulSoup
 
+<<<<<<< HEAD
 html_file = "/www/wwwroot/hylite.localhost/work/trainTrack.html"
+=======
+html_file = "/www/wwwroot/hylite.localhost/work/trainTrack.php"
+>>>>>>> old-repo/main
 css_file = "/www/wwwroot/hylite.localhost/work/assets/css/trainTrack.css"
 
 with open(html_file, 'r') as f:

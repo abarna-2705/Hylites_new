@@ -22,8 +22,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 define('GPS_UPSTREAM', 'https://spotmytrain.co.in/live-tracking/getusersGps.php');
+<<<<<<< HEAD
 define('REQUEST_TIMEOUT', 12);
 $userAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+=======
+define('REQUEST_TIMEOUT', 10);
+>>>>>>> old-repo/main
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     // Proxy GET request (fetch live coords for a train)
@@ -39,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $params  = http_build_query(['trainNo' => $trainNo, 'date' => $date]);
     $url     = GPS_UPSTREAM . '?' . $params;
 
+<<<<<<< HEAD
     $response = false;
     $httpCode = 0;
 
@@ -149,6 +154,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     }
 
     echo $response;
+=======
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => REQUEST_TIMEOUT,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+        CURLOPT_HTTPHEADER     => ["Accept: application/json"],
+        CURLOPT_FOLLOWLOCATION => true
+    ]);
+    
+    $raw = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($raw === false || $httpCode >= 400) {
+        http_response_code(502);
+        echo json_encode(['status' => 'error', 'message' => 'Upstream unavailable']);
+        exit;
+    }
+
+    echo $raw;
+>>>>>>> old-repo/main
 
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Proxy POST request (send GPS coords from a user on board)
@@ -170,6 +198,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         }
     }
 
+<<<<<<< HEAD
     $response = false;
     $httpCode = 0;
     $postData = json_encode($payload);
@@ -277,6 +306,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     }
 
     echo $response;
+=======
+    $ch = curl_init(GPS_UPSTREAM);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => REQUEST_TIMEOUT,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => json_encode($payload),
+        CURLOPT_HTTPHEADER     => [
+            "Content-Type: application/json",
+            "Accept: application/json"
+        ],
+        CURLOPT_FOLLOWLOCATION => true
+    ]);
+    
+    $raw = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($raw === false || $httpCode >= 400) {
+        http_response_code(502);
+        echo json_encode(['status' => 'error', 'message' => 'Upstream unavailable']);
+        exit;
+    }
+
+    echo $raw;
+>>>>>>> old-repo/main
 
 } else {
     http_response_code(405);

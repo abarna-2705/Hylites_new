@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "latestVersion": "1.1.0",
+=======
+  "latestVersion": "1.1.1",
+>>>>>>> old-repo/main
   "forceUpdate": true,
   "title": "Important Update",
   "message": "We have fixed some major bugs and added new features. Please update Hylites to continue.",

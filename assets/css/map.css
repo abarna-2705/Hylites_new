@@ -269,4 +269,12 @@ body.theme-carbon .leaflet-control-attribution {
     color: var(--primary-color);
     background: rgba(var(--row-glow-rgb, 184, 28, 129), 0.12);
     border: 1.5px solid rgba(var(--row-glow-rgb, 184, 28, 129), 0.25);
+<<<<<<< HEAD
 }
+=======
+}
+
+.women-safety{
+    display: none;
+}
+>>>>>>> old-repo/main

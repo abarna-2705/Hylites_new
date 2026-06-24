@@ -62,7 +62,11 @@ class AvatarAssistant {
             <i class="fa-solid fa-train-subway"></i>
             Live Trains
           </button>
+<<<<<<< HEAD
           <button class="quick-action-btn" onclick="window.location.href='search-from-to.html'">
+=======
+          <button class="quick-action-btn" onclick="window.location.href='search-from-to.php'">
+>>>>>>> old-repo/main
             <i class="fa-solid fa-right-left"></i>
             Find Route
           </button>

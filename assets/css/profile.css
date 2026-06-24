@@ -1,0 +1,267 @@
+h3 {
+    margin: 10px 0;
+}
+
+h6 {
+    margin: 5px 0;
+}
+
+p {
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.app-content {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+.profile_details {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+.card-container {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    color: #333;
+    padding: 40px 30px;
+    position: relative;
+    width: 360px;
+    max-width: 90%;
+    text-align: center;
+    align-items: center;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.card-container:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.card-container .pro {
+    color: #231e39;
+    background-color: #febb0b;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 3px 7px;
+    position: absolute;
+    top: 30px;
+    left: 30px;
+}
+
+/* ── Avatar Circle ── */
+.avatar-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e24696, #b31e81);
+    box-shadow: 0 8px 20px rgba(192, 57, 43, 0.3);
+    color: #fff;
+    font-size: 2.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+    transition: transform 0.3s ease;
+    animation: float 4s ease-in-out infinite;
+}
+
+.avatar-circle:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.guest-avatar {
+    background: linear-gradient(135deg, #aaa, #ccc);
+    box-shadow: 0 8px 20px rgba(170, 170, 170, 0.3);
+    font-size: 1.8rem;
+    animation: none;
+}
+
+/* ── Badge (pro span) ── */
+.pro {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logged-in-badge {
+    background: #e6f9f0;
+    color: #1a8a4a;
+    border: 1px solid #a3e6c3;
+}
+
+.guest-badge {
+    background: #f0f0f0;
+    color: #777;
+    border: 1px solid #ddd;
+}
+
+/* ── Action Buttons ── */
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+#profile-view h6 i {
+    color: #e44997;
+}
+
+.profile-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-summary .icon-profile h6 {
+    padding: 0px 10px;
+}
+.icon-detail h6{
+    text-align: start;
+}
+.btn-profile,
+.btn-login,
+.btn-register,
+.btn-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-profile {
+    background: #f0f4ff;
+    color: #3a56d4;
+    border: 1px solid #c5d0f5;
+}
+
+.btn-profile:hover {
+    background: #3a56d4;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(58, 86, 212, 0.2);
+}
+
+.btn-login {
+    background: #3a56d4;
+    color: #fff;
+}
+
+.btn-login:hover {
+    background: #2a41a8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(58, 86, 212, 0.3);
+}
+
+.btn-register {
+    background: #f0f4ff;
+    color: #3a56d4;
+    border: 1px solid #c5d0f5;
+}
+
+.btn-register:hover {
+    background: #e0e8ff;
+    transform: translateY(-2px);
+}
+
+.btn-logout {
+    background: #ffdbee;
+    color: #cd348c;
+    border: 1px solid #f5c5c5;
+}
+
+.btn-logout:hover {
+    background: #d12589;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 58, 58, 0.2);
+}
+
+.btn-profile:active,
+.btn-login:active,
+.btn-register:active,
+.btn-logout:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.card-container .round {
+    border: 1px solid #03bfcb;
+    border-radius: 50%;
+    padding: 7px;
+}
+
+button.primary {
+    background-color: #03bfcb;
+    border: 1px solid #03bfcb;
+    border-radius: 3px;
+    color: #231e39;
+    font-family: Montserrat, sans-serif;
+    font-weight: 500;
+    padding: 10px 25px;
+}
+
+button.primary.ghost {
+    background-color: transparent;
+    color: #02899c;
+}
+
+.skills {
+    background-color: #1f1a36;
+    text-align: left;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+.skills ul {
+
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.skills ul li {
+    border: 1px solid #2d2747;
+    border-radius: 2px;
+    display: inline-block;
+    font-size: 12px;
+    margin: 0 7px 7px 0;
+    padding: 7px;
+}
