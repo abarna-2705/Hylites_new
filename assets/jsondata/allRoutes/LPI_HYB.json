@@ -1,0 +1,61 @@
+{
+    "train_number": "47146",
+    "start_station": "LINGAMPALLI",
+    "start_station_code": "LPI",
+    "end_station": "HYDERABAD",
+    "end_station_code": "HYB",
+    "route_stations": [
+        {
+            "station_name": "LINGAMPALLI",
+            "station_code": "LPI"
+        },
+        {
+            "station_name": "CHANDA NAGAR",
+            "station_code": "CDNR"
+        },
+        {
+            "station_name": "HAFEZPET",
+            "station_code": "HFZ"
+        },
+        {
+            "station_name": "HITECH CITY",
+            "station_code": "HTCY"
+        },
+        {
+            "station_name": "BORABANDA",
+            "station_code": "BRBD"
+        },
+        {
+            "station_name": "BHARAT NAGAR",
+            "station_code": "BTNR"
+        },
+        {
+            "station_name": "FATEHNAGAR",
+            "station_code": "FNB"
+        },
+        {
+            "station_name": "NATURE CURE HOSPITAL",
+            "station_code": "NCHS"
+        },
+        {
+            "station_name": "BEGUMPET",
+            "station_code": "BMT"
+        },
+        {
+            "station_name": "NECKLACE ROAD",
+            "station_code": "NLRD"
+        },
+        {
+            "station_name": "KHAIRATABAD",
+            "station_code": "KQD"
+        },
+        {
+            "station_name": "LAKDIKAPUL",
+            "station_code": "LKPL"
+        },
+        {
+            "station_name": "HYDERABAD",
+            "station_code": "HYB"
+        }
+    ]
+}

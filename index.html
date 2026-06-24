@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <script>
+    // Immediate theme loading IIFE to avoid design flicker
+    (function () {
+      const theme = localStorage.getItem('appTheme') || 'default';
+      if (theme !== 'default') {
+        document.documentElement.classList.add('theme-' + theme);
+      }
+    })();
+
+    // Handle Default Landing View preference upon initial entry!
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('nav') !== 'true') {
+      const defaultLanding = localStorage.getItem('defaultLanding') || 'home';
+      if (defaultLanding === 'live') {
+        window.location.replace('live-train.html');
+      } else if (defaultLanding === 'route') {
+        window.location.replace('search-from-to.html');
+      } else if (defaultLanding === 'station') {
+        window.location.replace('live-station.html');
+      }
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HYLITES - Home</title>
+
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/index.css">
+  <link rel="stylesheet" href="assets/css/enhanced-animations.css">
+
+  <link rel="icon" href="assets/img/ninja-hylite-logo.png">
+  <link rel="stylesheet" href="assets/fonts/poppins/poppins-400.css">
+  <link rel="stylesheet" href="assets/fonts/poppins/poppins-600.css">
+  <link rel="stylesheet" href="assets/fonts/poppins/poppins-700.css">
+  <link rel="stylesheet" href="assets/lib/fontawesome/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="mobile-wrapper">
+    <!-- App Header -->
+    <header class="app-header">
+      <div class="header-left-group">
+        <a href="index.html">
+          <img src="assets/img/ninja-white.png" alt="Ninja Media Logo">
+        </a>
+      </div>
+      <div class="marquee-container">
+        <div class="marquee-track">
+          <span class="marquee-text">HYLITES MMTS LOCAL - SECUNDERABAD DIVISION, SCR</span>
+        </div>
+      </div>
+      <div class="header-menu-container">
+        <button class="menu-trigger-btn" aria-label="More options" onclick="toggleHeaderMenu(event)">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+        <div class="header-menu-dropdown" id="headerMenuDropdown">
+          <a href="settings.html" class="menu-item show-loader">
+            <i class="fa-solid fa-gear"></i> Settings
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- App Content -->
+    <main class="dashboard-container">
+      <!-- Full Screen Loader Overlay -->
+      <div id="loader-main" style="display: none;">
+        <div class="loader"></div>
+      </div>
+
+      <!-- Branding / Hero Section -->
+      <section class="dashboard-hero">
+        <h1>HYLITES MMTS</h1>
+        <h4>HYDERABAD LIVE TRAIN ENQUIRY SYSTEM</h4>
+        <p>( Secunderabad & Hyderabad Divisions )</p>
+      </section>
+
+      <!-- Dashboard Grid -->
+      <section class="dashboard-grid">
+        <!-- FROM/TO Card -->
+        <a href="search-from-to.html" class="dashboard-card show-loader">
+          <i class="fa-solid fa-right-left"></i>
+          <span>From/To</span>
+        </a>
+
+        <!-- AT STATION Card -->
+        <a href="live-station.html" class="dashboard-card show-loader">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>At Station</span>
+        </a>
+
+        <!-- LIVE TRAIN Card -->
+        <a href="live-train.html" class="dashboard-card show-loader">
+          <i class="fa-solid fa-train-subway"></i>
+          <span>Live Train</span>
+        </a>
+
+        <!-- CANCELLED TRAIN Card -->
+        <a href="cancel-train.html" class="dashboard-card show-loader">
+          <i class="fa-solid fa-xmark"></i>
+          <span>Cancelled Train</span>
+        </a>
+
+        <!-- INDIAN RAILWAY FEEDS Card -->
+        <a href="railway-feeds.html" class="dashboard-card show-loader">
+          <i class="fa-solid fa-newspaper"></i>
+          <span>Indian Railway Feeds</span>
+        </a>
+
+        <!-- CONTACT & COMPLAINTS Card -->
+        <a href="contact-complaints.html" class="dashboard-card show-loader">
+          <i class="fa-solid fa-headset"></i>
+          <span>Contact & Complaints</span>
+        </a>
+      </section>
+
+      <!-- Jingles Video Container (for video advertisements) -->
+      <div id="jingle-container" class="jingle-container"
+        style="display: none; width: 100%; margin-top: auto; margin-bottom: 12px;">
+        <div class="jingle-label">JINGLE</div>
+        <video id="jingle-player" class="jingle-player" muted playsinline preload="auto"></video>
+        <button id="jingle-unmute-btn" class="jingle-unmute-btn">
+          <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Unified Dashboard Footer -->
+    <footer class="dashboard-footer">
+      <div class="marquee-footer-container">
+        <div class="marquee-footer-track">
+          <span class="marquee-footer-text">FOR ADVERTISEMENT CONTACT NINJA MEDIA - 91 9176075757</span>
+        </div>
+      </div>
+      <div class="powered-by-label">
+        Powered By <a href="https://ninjamedia.in" target="_blank">Ninja Media</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/enhanced-interactions.js"></script>
+  <script src="assets/js/index.js"></script>
+</body>
+
+</html>

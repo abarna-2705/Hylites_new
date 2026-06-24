@@ -1,0 +1,73 @@
+{
+    "train_number": "47253",
+    "start_station": "GHATKESAR",
+    "start_station_code": "GT",
+    "end_station": "RAMACHANDRAPURAM",
+    "end_station_code": "RCPT",
+    "route_stations": [
+        {
+            "station_name": "GHATKESAR",
+            "station_code": "GT"
+        },
+        {
+            "station_name": "CHARLAPALLI",
+            "station_code": "CHZ"
+        },
+        {
+            "station_name": "NEREDMET HALT",
+            "station_code": "NRDMT"
+        },
+        {
+            "station_name": "AMMUGUDA",
+            "station_code": "AMQ"
+        },
+        {
+            "station_name": "BHUDEVINAGAR HALT",
+            "station_code": "BHDNG"
+        },
+        {
+            "station_name": "SUCHITRA CENTRE",
+            "station_code": "SCHTC"
+        },
+        {
+            "station_name": "FEROZGUDA",
+            "station_code": "FRZGD"
+        },
+        {
+            "station_name": "BHARAT NAGAR",
+            "station_code": "BTNR"
+        },
+        {
+            "station_name": "BORABANDA",
+            "station_code": "BRBD"
+        },
+        {
+            "station_name": "HITECH CITY",
+            "station_code": "HTCY"
+        },
+        {
+            "station_name": "HAFEZPET",
+            "station_code": "HFZ"
+        },
+        {
+            "station_name": "CHANDA NAGAR",
+            "station_code": "CDNR"
+        },
+        {
+            "station_name": "LINGAMPALLI",
+            "station_code": "LPI"
+        },
+        {
+            "station_name": "TELAPUR",
+            "station_code": "TLPR"
+        },
+        {
+            "station_name": "BHEL HALT",
+            "station_code": "BHEL"
+        },
+        {
+            "station_name": "RAMACHANDRAPURAM TS",
+            "station_code": "RCPT"
+        }
+    ]
+}

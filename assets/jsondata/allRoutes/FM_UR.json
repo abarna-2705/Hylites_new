@@ -1,0 +1,25 @@
+{
+    "train_number": "47250",
+    "start_station": "FALAKNUMA",
+    "start_station_code": "FM",
+    "end_station": "UMDANAGER",
+    "end_station_code": "UR",
+    "route_stations": [
+        {
+            "station_name": "FALAKNUMA",
+            "station_code": "FM"
+        },
+        {
+            "station_name": "NPA SHIVARAMPALLI",
+            "station_code": "NSVP"
+        },
+        {
+            "station_name": "BUDVEL",
+            "station_code": "BDVL"
+        },
+        {
+            "station_name": "UMDANAGER",
+            "station_code": "UR"
+        }
+    ]
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      const theme = localStorage.getItem('appTheme') || 'default';
+      if (theme !== 'default') {
+        document.documentElement.classList.add('theme-' + theme);
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HYLITES - Train Route Map</title>
+
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+  <link rel="stylesheet" href="assets/css/enhanced-animations.css">
+
+  <link rel="icon" href="assets/img/ninja-hylite-logo.png">
+  <link rel="stylesheet" href="assets/fonts/poppins/poppins-400.css">
+  <link rel="stylesheet" href="assets/fonts/poppins/poppins-600.css">
+  <link rel="stylesheet" href="assets/fonts/poppins/poppins-700.css">
+  <link rel="stylesheet" href="assets/lib/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/lib/leaflet.css" />
+</head>
+
+<body>
+
+  <div class="mobile-wrapper" style="display: flex; flex-direction: column; height: 100vh; overflow: hidden;">
+    <!-- App Header -->
+    <header class="app-header">
+      <div class="header-left-group">
+        <a onclick="window.history.back()" id="back-to-track-btn" class="header-back-btn show-loader"
+          aria-label="Go back">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <a href="index.html">
+          <img src="assets/img/ninja-white.png" alt="Ninja Media Logo">
+        </a>
+      </div>
+      <div class="marquee-container" style="flex:1; margin-left: 10px;">
+        <div class="marquee-track">
+          <span class="marquee-text">HYLITES MMTS LOCAL - SECUNDERABAD DIVISION, SCR</span>
+        </div>
+      </div>
+      <!-- Three-Dots Dropdown Menu -->
+      <div class="header-menu-container">
+        <button class="menu-trigger-btn" aria-label="More options" onclick="toggleHeaderMenu(event)">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+        <div class="header-menu-dropdown" id="headerMenuDropdown">
+          <a href="contact-complaints.html" class="menu-item show-loader">
+            <i class="fa-solid fa-headset"></i> Contact & Complaints
+          </a>
+          <a href="settings.html" class="menu-item show-loader">
+            <i class="fa-solid fa-gear"></i> Settings
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Train Info Banner Floating over the Map -->
+    <div class="train-info-banner" id="train-info" style="display: none;">
+      <div class="train-title-wrapper">
+        <span class="train-no-badge">
+          <i class="fa-solid fa-train-subway"></i> <span id="display-train-no"></span>
+        </span>
+        <span id="display-train-name" class="train-name-badge"></span>
+      </div>
+
+      <div class="train-details-row" id="last-stn-details" style="display: none;">
+        <div class="last-station-header-row">
+          <div class="last-station-title">Last Station: <span id="last-stn-name" class="last-station-highlight"></span>
+          </div>
+          <div id="delay-status" class="tracker-delay-status">Checking status...</div>
+        </div>
+        <div class="station-time-stats">
+          <span><i class="fa-regular fa-clock"></i> Sch: <span id="last-stn-sch">-</span></span>
+          <span><i class="fa-solid fa-bolt"></i> Arr: <span id="last-stn-arr">-</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- App Content -->
+    <main class="app-content map-content">
+      <div id="loader-main" style="display: flex;">
+        <div class="loader"></div>
+      </div>
+      <div id="map"></div>
+    </main>
+
+
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <a href="search-from-to.html" class="nav-item">
+        <i class="fa-solid fa-right-left"></i>
+        <span>From-To</span>
+      </a>
+      <a href="live-train.html" class="nav-item">
+        <i class="fa-solid fa-train-subway"></i>
+        <span>Live Train</span>
+      </a>
+      <a href="live-station.html" class="nav-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>At Station</span>
+      </a>
+      <a href="cancel-train.html" class="nav-item">
+        <i class="fa-solid fa-circle-xmark"></i>
+        <span>Cancelled</span>
+      </a>
+    </nav>
+    <!-- Bottom Marquee Banner -->
+    <div class="ad-marquee-nav-wrapper">
+      <div class="marquee-footer-container">
+        <div class="marquee-footer-track">
+          <span class="marquee-footer-text">FOR ADVERTISEMENT CONTACT NINJA MEDIA - 91 9176075757</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/lib/leaflet.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/enhanced-interactions.js"></script>
+  <script src="assets/js/map.js"></script>
+</body>
+
+</html>

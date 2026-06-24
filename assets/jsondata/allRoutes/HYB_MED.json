@@ -1,0 +1,89 @@
+{
+    "train_number": "47234",
+    "start_station": "HYDERABAD",
+    "start_station_code": "HYB",
+    "end_station": "MEDCHAL",
+    "end_station_code": "MED",
+    "route_stations": [
+        {
+            "station_name": "HYDERABAD",
+            "station_code": "HYB"
+        },
+        {
+            "station_name": "LAKDIKAPUL",
+            "station_code": "LKPL"
+        },
+        {
+            "station_name": "KHAIRATABAD",
+            "station_code": "KQD"
+        },
+        {
+            "station_name": "NECKLACE ROAD",
+            "station_code": "NLRD"
+        },
+        {
+            "station_name": "SANJEEVIAH PARK",
+            "station_code": "SJVP"
+        },
+        {
+            "station_name": "JAMES STREET",
+            "station_code": "JET"
+        },
+        {
+            "station_name": "SECUNDERBAD",
+            "station_code": "SC"
+        },
+        {
+            "station_name": "LALLAGUDA GATE",
+            "station_code": "LGDH"
+        },
+        {
+            "station_name": "MALKAJGIRI",
+            "station_code": "MJF"
+        },
+        {
+            "station_name": "DAYANANDNAGAR",
+            "station_code": "DYE"
+        },
+        {
+            "station_name": "SAFILGUDA",
+            "station_code": "SFX"
+        },
+        {
+            "station_name": "R.K.PURAM",
+            "station_code": "RKO"
+        },
+        {
+            "station_name": "AMMUGUDA",
+            "station_code": "AMQ"
+        },
+        {
+            "station_name": "CAVALRY BARACKS",
+            "station_code": "CVB"
+        },
+        {
+            "station_name": "ALWAL",
+            "station_code": "ALW"
+        },
+        {
+            "station_name": "BOLARUM BAZAR",
+            "station_code": "BOZ"
+        },
+        {
+            "station_name": "BOLARUM",
+            "station_code": "BMO"
+        },
+        {
+            "station_name": "GUNDLA POCHAMPALLI",
+            "station_code": "GDPL"
+        },
+        {
+            "station_name": "GOWDAVALLI",
+            "station_code": "GWV"
+        },
+        {
+            "station_name": "MEDCHAL",
+            "station_code": "MED"
+        }
+    ]
+}

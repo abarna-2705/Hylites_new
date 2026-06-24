@@ -1,0 +1,17 @@
+{
+    "train_number": "12626",
+    "start_station": "Sanjeeviah park",
+    "start_station_code": "SJVP",
+    "end_station": "New Delhi",
+    "end_station_code": "NDLS",
+    "route_stations": [
+        {
+            "station_name": "Sanjeeviah park",
+            "station_code": "NDLS"
+        },
+        {
+            "station_name": "New Delhi",
+            "station_code": "SJVP"
+        }
+    ]
+}

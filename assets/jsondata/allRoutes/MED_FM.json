@@ -1,0 +1,101 @@
+{
+    "train_number": "47251",
+    "start_station": "MEDCHAL",
+    "start_station_code": "MED",
+    "end_station": "FALUKNUMA",
+    "end_station_code": "FM",
+    "route_stations": [
+        {
+            "station_name": "MEDCHAL",
+            "station_code": "MED"
+        },
+        {
+            "station_name": "GOWDAVALLI",
+            "station_code": "GWV"
+        },
+        {
+            "station_name": "GUNDLA POCHAMPALLI",
+            "station_code": "GDPL"
+        },
+        {
+            "station_name": "BOLARUM",
+            "station_code": "BMO"
+        },
+        {
+            "station_name": "BOLARUM BAZAR",
+            "station_code": "BOZ"
+        },
+        {
+            "station_name": "ALWAL",
+            "station_code": "ALW"
+        },
+        {
+            "station_name": "CAVALRY BARRACKS",
+            "station_code": "CVB"
+        },
+        {
+            "station_name": "AMMUGUDA",
+            "station_code": "AMQ"
+        },
+        {
+            "station_name": "R.K.PURAM",
+            "station_code": "RKO"
+        },
+        {
+            "station_name": "SAFILGUDA",
+            "station_code": "SFX"
+        },
+        {
+            "station_name": "DAYANANDNAGAR",
+            "station_code": "DYE"
+        },
+        {
+            "station_name": "MALKAJGIRI",
+            "station_code": "MJF"
+        },
+        {
+            "station_name": "LALLAGUDA GATE",
+            "station_code": "LGDH"
+        },
+        {
+            "station_name": "SITAFALMANDI",
+            "station_code": "STPD"
+        },
+        {
+            "station_name": "ARTS COLLEGE",
+            "station_code": "ATC"
+        },
+        {
+            "station_name": "JAMAI OSMANIA",
+            "station_code": "JOO"
+        },
+        {
+            "station_name": "VIDYANAGAR",
+            "station_code": "VAR"
+        },
+        {
+            "station_name": "KACHEGUDA",
+            "station_code": "KCG"
+        },
+        {
+            "station_name": "MALAKPET",
+            "station_code": "MXT"
+        },
+        {
+            "station_name": "DEBIRPURA",
+            "station_code": "DQR"
+        },
+        {
+            "station_name": "YAKUTPURA",
+            "station_code": "YKA"
+        },
+        {
+            "station_name": "HUPPUGUDA",
+            "station_code": "HPG"
+        },
+        {
+            "station_name": "FALAKNUMA",
+            "station_code": "FM"
+        }
+    ]
+}

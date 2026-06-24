@@ -1,0 +1,65 @@
+{
+    "train_number": "47249",
+    "start_station": "SECUNDERBAD",
+    "start_station_code": "SC",
+    "end_station": "UMDANAGER",
+    "end_station_code": "UR",
+    "route_stations": [
+        {
+            "station_name": "SECUNDERBAD",
+            "station_code": "SC"
+        },
+        {
+            "station_name": "SITAFALMANDI",
+            "station_code": "STPD"
+        },
+        {
+            "station_name": "ARTS COLLEGE",
+            "station_code": "ATC"
+        },
+        {
+            "station_name": "JAMAI OSMANIA",
+            "station_code": "JOO"
+        },
+        {
+            "station_name": "VIDYANAGAR",
+            "station_code": "VAR"
+        },
+        {
+            "station_name": "KACHEGUDA",
+            "station_code": "KCG"
+        },
+        {
+            "station_name": "MALAKPET",
+            "station_code": "MXT"
+        },
+        {
+            "station_name": "DEBIRPURA",
+            "station_code": "DQR"
+        },
+        {
+            "station_name": "YAKUTPURA",
+            "station_code": "YKA"
+        },
+        {
+            "station_name": "HUPPUGUDA",
+            "station_code": "HPG"
+        },
+        {
+            "station_name": "FALAKNUMA",
+            "station_code": "FM"
+        },
+        {
+            "station_name": "NPA SHIVARAMPALLI",
+            "station_code": "NSVP"
+        },
+        {
+            "station_name": "BUDVEL",
+            "station_code": "BDVL"
+        },
+        {
+            "station_name": "UMDANAGER",
+            "station_code": "UR"
+        }
+    ]
+}
