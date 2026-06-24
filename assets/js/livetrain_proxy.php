@@ -8,7 +8,8 @@
 
 $cacheFile    = __DIR__ . '/livetrain_cache.js';
 $cacheTTL     = 6 * 3600; // 6 hours
-$upstreamUrl  = 'https://suburban.trackmytrain.in/config/livetrain.js';
+$suburbanBase = rtrim(getenv('SURBAN_ORIGINS') ?: 'https://suburban.trackmytrain.in', '/');
+$upstreamUrl  = $suburbanBase . '/config/livetrain.js';
 
 header('Content-Type: application/javascript; charset=utf-8');
 header('Cache-Control: public, max-age=3600');

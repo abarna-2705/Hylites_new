@@ -8,6 +8,8 @@
 ini_set('display_errors', '0');
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 
+require_once __DIR__ . '/../config/cors_handler.php';
+
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-cache, no-store');
 
@@ -21,8 +23,8 @@ if (!preg_match(
     echo json_encode(['error' => 'Invalid file path']);
     exit;
 }
-
-$upstreamUrl = 'https://suburban.trackmytrain.in/config/devices/Log-reports/getArrDepTime.php?file='
+$suburbanBase = rtrim(getenv('SURBAN_ORIGINS') ?: 'https://suburban.trackmytrain.in', '/');
+$upstreamUrl = $suburbanBase . '/config/devices/Log-reports/getArrDepTime.php?file='
              . rawurlencode($file);
 
 $userAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';

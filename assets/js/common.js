@@ -49,18 +49,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Force all header back buttons to navigate to index.html instead of browser history back
+  // Allow header back buttons to navigate to the previous page in browser history
   const backButtons = document.querySelectorAll('.header-back-btn');
   backButtons.forEach(btn => {
     btn.removeAttribute('onclick');
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      showLoader();
-      window.location.href = 'index.html';
+      window.history.back();
     });
     if (btn.tagName.toLowerCase() === 'a') {
-      btn.href = 'index.html';
+      btn.href = 'javascript:void(0)';
     }
   });
 
@@ -70,16 +69,130 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backBtn) {
       e.preventDefault();
       e.stopPropagation();
-      showLoader();
-      window.location.href = 'index.html';
+      window.history.back();
     }
   }, true);
 
-  // Automatically append ?nav=true to all index.html links inside bottom-nav and app-header to prevent landing redirect during tab navigations!
-  const indexLinks = document.querySelectorAll('a[href="index.html"]');
+  // Automatically append ?nav=true to all index.php links inside bottom-nav and app-header to prevent landing redirect during tab navigations!
+  const indexLinks = document.querySelectorAll('a[href="index.php"]');
   indexLinks.forEach(link => {
-    link.href = 'index.html?nav=true';
+    link.href = 'index.php?nav=true';
   });
+
+  // Dynamic Background Bubble/Blob Animation inside complete body
+  const body = document.body;
+  if (body) {
+    let bubbleBg = document.getElementById('global-bubble-bg');
+    if (!bubbleBg) {
+      bubbleBg = document.createElement('div');
+      bubbleBg.id = 'global-bubble-bg';
+      bubbleBg.className = 'bubble-bg-container';
+      body.insertBefore(bubbleBg, body.firstChild);
+
+      const bubbleCount = 4;
+      const doodles = [];
+      
+      const getRandomBlobRadius = () => {
+        const r1 = Math.floor(Math.random() * 30) + 40;
+        const r2 = 100 - r1;
+        const r3 = Math.floor(Math.random() * 30) + 40;
+        const r4 = 100 - r3;
+        const r5 = Math.floor(Math.random() * 30) + 40;
+        const r6 = 100 - r5;
+        const r7 = Math.floor(Math.random() * 30) + 40;
+        const r8 = 100 - r7;
+        return `${r1}% ${r2}% ${r3}% ${r4}% / ${r5}% ${r6}% ${r7}% ${r8}%`;
+      };
+
+      for (let i = 0; i < bubbleCount; i++) {
+        const bubble = document.createElement('div');
+        bubble.className = 'bg-bubble';
+        
+        const size = Math.floor(Math.random() * 80) + 80; // 80px to 160px
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.borderRadius = getRandomBlobRadius();
+        
+        // Enforce absolute positioning relative to top-left of the viewport
+        bubble.style.left = '0px';
+        bubble.style.top = '0px';
+        
+        // Random starting coordinates inside the viewport, clamped to avoid starting off-screen
+        let x = Math.random() * (window.innerWidth - size);
+        let y = Math.random() * (window.innerHeight - size);
+        x = Math.max(0, Math.min(x, window.innerWidth - size));
+        y = Math.max(0, Math.min(y, window.innerHeight - size));
+        
+        bubble.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        
+        // Morphing animation for organic shape (border-radius only)
+        const morphDuration = Math.random() * 8 + 12; // 12s to 20s
+        const morphDelay = -Math.random() * morphDuration;
+        bubble.style.animation = `morphBlob ${morphDuration}s ease-in-out ${morphDelay}s infinite`;
+        
+        bubble.style.opacity = Math.random() * 0.2 + 0.7; // 0.7 to 0.9 opacity
+        
+        bubbleBg.appendChild(bubble);
+        
+        // Speed: 0.3 to 0.8 pixels per frame
+        const speed = 0.3 + Math.random() * 0.5;
+        const angle = Math.random() * Math.PI * 2;
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed;
+        
+        doodles.push({
+          element: bubble,
+          size: size,
+          x: x,
+          y: y,
+          vx: vx,
+          vy: vy
+        });
+      }
+
+      // requestAnimationFrame loop for smooth 60fps movement and bouncing boundaries
+      let lastTime = performance.now();
+      const updateDoodles = (time) => {
+        const dt = Math.min((time - lastTime) / 16.666, 2.0); // Normalize time step if frame rate drops
+        lastTime = time;
+        
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        
+        doodles.forEach(d => {
+          const maxValX = Math.max(0, width - d.size);
+          const maxValY = Math.max(0, height - d.size);
+          
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+          
+          // Bounce off left/right edges
+          if (d.x <= 0) {
+            d.x = 0;
+            d.vx = Math.abs(d.vx);
+          } else if (d.x >= maxValX) {
+            d.x = maxValX;
+            d.vx = -Math.abs(d.vx);
+          }
+          
+          // Bounce off top/bottom edges
+          if (d.y <= 0) {
+            d.y = 0;
+            d.vy = Math.abs(d.vy);
+          } else if (d.y >= maxValY) {
+            d.y = maxValY;
+            d.vy = -Math.abs(d.vy);
+          }
+          
+          d.element.style.transform = `translate3d(${d.x}px, ${d.y}px, 0)`;
+        });
+        
+        requestAnimationFrame(updateDoodles);
+      };
+      
+      requestAnimationFrame(updateDoodles);
+    }
+  }
 });
 
 // Fix infinite loader issue and apply fresh theme when navigating back via browser "Back" button (bfcache)
@@ -414,4 +527,108 @@ document.addEventListener('click', (event) => {
   }
 }, true);
 
+// Women Safety Mode Global Initialization
+function buildSmsLink(message) {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (isIOS) {
+    return `sms:&body=${encodeURIComponent(message)}`;
+  } else {
+    return `sms:?body=${encodeURIComponent(message)}`;
+  }
+}
 
+function getCurrentLocation() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error('Geolocation is not supported by your browser'));
+    } else {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          resolve({
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          });
+        },
+        (error) => {
+          reject(error);
+        }
+      );
+    }
+  });
+}
+
+function initWomenSafetyMode() {
+  const toggleBtn = document.getElementById('women-safety-toggle');
+  const panel = document.getElementById('women-safety-panel');
+  const sosBtn = document.getElementById('sos-location-btn');
+  const shareOptions = document.getElementById('sos-share-options');
+  const whatsappLink = document.getElementById('sos-whatsapp-link');
+  const smsLink = document.getElementById('sos-sms-link');
+
+  const floatSafetyBtn = document.getElementById('floating-women-safety-btn');
+  if (floatSafetyBtn && toggleBtn) {
+    // Remove old listeners to avoid duplicates if called multiple times, or just add
+    floatSafetyBtn.addEventListener('click', () => {
+      toggleBtn.click();
+    });
+  }
+
+  if (!toggleBtn || !panel || !sosBtn || !shareOptions || !whatsappLink || !smsLink) return;
+
+  smsLink.addEventListener('click', (event) => {
+    const smsHref = smsLink.getAttribute('href');
+    if (!smsHref || smsHref === '#') {
+      return;
+    }
+    event.preventDefault();
+    window.location.href = smsHref;
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = panel.hasAttribute('hidden');
+    if (isHidden) {
+      panel.removeAttribute('hidden');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      return;
+    }
+
+    panel.setAttribute('hidden', 'hidden');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+  });
+
+  document.addEventListener('click', (event) => {
+    if (panel.hasAttribute('hidden')) return;
+    if (event.target.closest('.women-safety') || event.target.closest('#floating-women-safety-btn')) return;
+
+    panel.setAttribute('hidden', 'hidden');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+  });
+
+  sosBtn.addEventListener('click', async () => {
+    sosBtn.disabled = true;
+    const label = sosBtn.querySelector('span');
+    const oldLabel = label ? label.textContent : 'SOS Location Sharing';
+    if (label) label.textContent = 'Getting location...';
+
+    try {
+      const location = await getCurrentLocation();
+      const mapsUrl = `https://maps.google.com/?q=${location.lat},${location.lng}`;
+      const message = `Emergency Alert: I need help. My current location is ${mapsUrl}`;
+      const encoded = encodeURIComponent(message);
+
+      whatsappLink.href = `https://wa.me/?text=${encoded}`;
+      smsLink.href = buildSmsLink(message);
+
+      shareOptions.removeAttribute('hidden');
+    } catch (_) {
+      alert('Unable to fetch location. Please allow location access and try again.');
+    } finally {
+      sosBtn.disabled = false;
+      if (label) label.textContent = oldLabel;
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initWomenSafetyMode();
+});

@@ -16,8 +16,9 @@ RateLimiter::check($_SERVER['REMOTE_ADDR'], 'livetrain_data', 100, 3600);
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-cache, no-store');
+$suburbanBase = rtrim(getenv('SURBAN_ORIGINS') ?: 'https://suburban.trackmytrain.in', '/');
 
-$upstreamUrl = 'https://suburban.trackmytrain.in/config/livetrain.php';
+$upstreamUrl = $suburbanBase . '/config/livetrain.php';
 $cacheFile = __DIR__ . '/livetrain_data_cache.json';
 $cacheTtlSeconds = 300; // 5 minutes
 

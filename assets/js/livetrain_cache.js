@@ -1,4 +1,4 @@
-const apiUrl = '/api/livetrain_data.php';
+const apiUrl = './api/livetrain_data.php';
 
 // function findTrainByFromTo(trainData, fromStationCode, toStationCode) {
 //     var trains = [];
@@ -336,7 +336,7 @@ function getTrainDetails(filename) {
 }
 
 function getStationDetails() {
-    const apiUrl = "/config/getStationCodes.php";
+    const apiUrl = "./config/getStationCodes.php";
     return fetch(apiUrl)
         .then(response => {
             if (!response.ok) {

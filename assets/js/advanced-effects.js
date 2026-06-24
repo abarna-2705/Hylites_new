@@ -662,7 +662,7 @@
         }, 3000);
 
         // Demo celebration on home page
-        if (window.location.pathname.includes('index.html') || window.location.pathname === '/') {
+        if (window.location.pathname.includes('index.php') || window.location.pathname === '/') {
             setTimeout(() => {
                 if (window.triggerCelebration && Math.random() > 0.5) {
                     window.triggerCelebration();

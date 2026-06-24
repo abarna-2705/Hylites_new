@@ -10,7 +10,7 @@
 **File:** `assets/js/trainTrack.js` Line 1631  
 **Issue:** Hard-coded HTTP URL will be blocked by browsers when site is served over HTTPS
 ```javascript
-const url = `http://hylites.trackmytrain.in/trainTrack.php?trainNumber=${trainNo}`;
+const url = `http://hylites.trackmytrain.in/trainTrackredirect.php?trainNumber=${trainNo}`;
 ```
 **Impact:** Share functionality will fail on HTTPS, browser will block mixed content
 **Fix:** Use protocol-relative URL or dynamic protocol detection

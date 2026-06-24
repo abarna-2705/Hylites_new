@@ -7,11 +7,11 @@
 **Change:**
 ```javascript
 // OLD (HTTP hardcoded):
-const url = `http://hylites.trackmytrain.in/trainTrack.php?trainNumber=${trainNo}`;
+const url = `http://hylites.trackmytrain.in/trainTrackredirect.php?trainNumber=${trainNo}`;
 
 // NEW (Protocol-relative):
 const protocol = window.location.protocol;
-const url = `${protocol}//hylites.trackmytrain.in/trainTrack.php?trainNumber=${trainNo}`;
+const url = `${protocol}//hylites.trackmytrain.in/trainTrackredirect.php?trainNumber=${trainNo}`;
 ```
 **Result:** Share URLs now work on both HTTP and HTTPS without browser blocking
 
@@ -24,8 +24,10 @@ const url = `${protocol}//hylites.trackmytrain.in/trainTrack.php?trainNumber=${t
 // OLD (Absolute paths):
 $p = '/www/wwwroot/suburban.trackmytrain.in/config/devices/cancelled_train/today_cancelled_trains.json';
 
+$suburbanBase = rtrim(getenv('SURBAN_ORIGINS') ?: 'https://suburban.trackmytrain.in', '/');
+
 // NEW (Remote API calls):
-$apiUrl = 'https://suburban.trackmytrain.in/config/devices/cancelled_train/today_cancelled_trains.json';
+$apiUrl = $suburbanBase . '/config/devices/cancelled_train/today_cancelled_trains.json';
 $response = @file_get_contents($apiUrl);
 ```
 **Result:** Works on any server, not dependent on specific file structure

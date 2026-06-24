@@ -80,7 +80,7 @@ function swapStation() {
 }
 
 function showmap() {
-    window.location.href = "map.html";
+    window.location.href = "map.php";
 }
 
 function showtrainfromandto() {
@@ -105,7 +105,7 @@ function showtrainfromandto() {
         localStorage.setItem("to", to);
         localStorage.setItem("from-standard", from_standard);
         localStorage.setItem("to-standard", to_standard);
-        window.location.href = "from-to.html"; 
+        window.location.href = "from-to.php"; 
     }
 }
 
@@ -132,7 +132,7 @@ function fromandto_forlivetrain() {
         localStorage.setItem("to", to);
         localStorage.setItem("from-standard", from_standard);
         localStorage.setItem("to-standard", to_standard);
-        window.location.href = "from-to.html";
+        window.location.href = "from-to.php";
     }
 }
 
@@ -159,7 +159,7 @@ function fromandto() {
         localStorage.setItem("to", to);
         localStorage.setItem("from-standard", from_standard);
         localStorage.setItem("to-standard", to_standard);
-        window.location.href = "from-to.html";
+        window.location.href = "from-to.php";
     }
 }
 
@@ -243,7 +243,7 @@ async function searchByTrainNumber() {
         showToast('Train details loaded! Redirecting...', 'success');
         
         setTimeout(() => {
-            window.location.href = 'trainTrack.html';
+            window.location.href = 'trainTrack.php';
         }, 1000);
 
     } catch (e) {
