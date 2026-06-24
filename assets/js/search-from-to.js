@@ -80,7 +80,11 @@ function swapStation() {
 }
 
 function showmap() {
+<<<<<<< HEAD
+    window.location.href = "map.html";
+=======
     window.location.href = "map.php";
+>>>>>>> old-repo/main
 }
 
 function showtrainfromandto() {
@@ -105,7 +109,11 @@ function showtrainfromandto() {
         localStorage.setItem("to", to);
         localStorage.setItem("from-standard", from_standard);
         localStorage.setItem("to-standard", to_standard);
+<<<<<<< HEAD
+        window.location.href = "from-to.html"; 
+=======
         window.location.href = "from-to.php"; 
+>>>>>>> old-repo/main
     }
 }
 
@@ -132,7 +140,11 @@ function fromandto_forlivetrain() {
         localStorage.setItem("to", to);
         localStorage.setItem("from-standard", from_standard);
         localStorage.setItem("to-standard", to_standard);
+<<<<<<< HEAD
+        window.location.href = "from-to.html";
+=======
         window.location.href = "from-to.php";
+>>>>>>> old-repo/main
     }
 }
 
@@ -159,7 +171,11 @@ function fromandto() {
         localStorage.setItem("to", to);
         localStorage.setItem("from-standard", from_standard);
         localStorage.setItem("to-standard", to_standard);
+<<<<<<< HEAD
+        window.location.href = "from-to.html";
+=======
         window.location.href = "from-to.php";
+>>>>>>> old-repo/main
     }
 }
 
@@ -243,7 +259,11 @@ async function searchByTrainNumber() {
         showToast('Train details loaded! Redirecting...', 'success');
         
         setTimeout(() => {
+<<<<<<< HEAD
+            window.location.href = 'trainTrack.html';
+=======
             window.location.href = 'trainTrack.php';
+>>>>>>> old-repo/main
         }, 1000);
 
     } catch (e) {

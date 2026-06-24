@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+const apiUrl = '/api/livetrain_data.php';
+=======
 const apiUrl = './api/livetrain_data.php';
+>>>>>>> old-repo/main
 
 // function findTrainByFromTo(trainData, fromStationCode, toStationCode) {
 //     var trains = [];
@@ -336,7 +340,11 @@ function getTrainDetails(filename) {
 }
 
 function getStationDetails() {
+<<<<<<< HEAD
+    const apiUrl = "/config/getStationCodes.php";
+=======
     const apiUrl = "./config/getStationCodes.php";
+>>>>>>> old-repo/main
     return fetch(apiUrl)
         .then(response => {
             if (!response.ok) {

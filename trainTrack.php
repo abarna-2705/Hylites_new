@@ -1,3 +1,27 @@
+<<<<<<< HEAD
+<?php
+$trainNo = $_GET['trainNumber'] ?? '';
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting...</title>
+</head>
+<body>
+
+<script>
+    localStorage.setItem(
+        "trainno",
+        "<?php echo htmlspecialchars($trainNo); ?>"
+    );
+ 
+    window.location.href = "trainTrack.html";
+</script>
+
+</body>
+</html>
+=======
 <?php if (session_status() === PHP_SESSION_NONE) session_start(); ?>
 <?php $custom_women_safety = true; ?>
 <!DOCTYPE html>
@@ -172,3 +196,4 @@
 </body>
 
 </html>
+>>>>>>> old-repo/main

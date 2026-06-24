@@ -12,7 +12,11 @@ if (file_exists(__DIR__ . '/secure_config.php')) {
     require_once __DIR__ . '/secure_config.php';
 } else {
     // Fallback - CHANGE THESE IN PRODUCTION!
+<<<<<<< HEAD
+    define('ALLOWED_ORIGINS', ['https://yourdomain.com']);
+=======
     define('ALLOWED_ORIGINS', ['https://hylites.trackmytrain.in','http://dev.trackmytrain.in']);
+>>>>>>> old-repo/main
 }
 
 function handleCors() {

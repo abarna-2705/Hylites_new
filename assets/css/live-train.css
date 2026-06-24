@@ -1,14 +1,44 @@
 /* live-train.css */
+<<<<<<< HEAD
+
+/* Responsive Flexbox layout overrides for live trains page */
+.app-content {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important; /* Disable double scrollbars */
+  padding-bottom: 10px !important;
+}
+
+.live-train-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+=======
+>>>>>>> old-repo/main
 .table-wrapper {
   margin-top: 15px;
   background: linear-gradient(to bottom, #ffffff, #fafbfc);
   border-radius: 16px;
+<<<<<<< HEAD
+  box-shadow: var(--shadow-xl);
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior-y: contain;
+  animation: tableSlideIn 0.5s ease-out;
+  min-height: 200px; /* Safety fallback for extremely short viewports */
+=======
   /* box-shadow: 0 8px 24px rgba(177, 31, 129, 0.12), 0 0 0 1px rgba(177, 31, 129, 0.05) inset; */
   box-shadow: var(--shadow-xl);
   max-height: 450px;
   overflow-y: auto;
   overflow-x: auto;
   animation: tableSlideIn 0.5s ease-out;
+>>>>>>> old-repo/main
 }
 
 @keyframes tableSlideIn {
@@ -23,11 +53,14 @@
   }
 }
 
+<<<<<<< HEAD
+=======
 /* When a video/jingle is playing, constrain the table so the video is visible */
 .jingle-active .table-wrapper {
   height: 368px;
 }
 
+>>>>>>> old-repo/main
 table {
   width: 100%;
   border-collapse: collapse;
@@ -105,9 +138,13 @@ table tbody tr:active {
   white-space: nowrap;
 }
 
+<<<<<<< HEAD
+
+=======
 .live-train-tab {
   display: block;
 }
+>>>>>>> old-repo/main
 
 .loading-cell {
   text-align: center;
@@ -241,7 +278,11 @@ table tbody tr:active {
 .floating-contact-btn {
   position: absolute;
   right: 18px;
+<<<<<<< HEAD
+  bottom: 108px;
+=======
   bottom: 164px;
+>>>>>>> old-repo/main
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -267,6 +308,8 @@ table tbody tr:active {
 .floating-contact-btn:active {
   transform: translateY(1px) scale(0.95);
   box-shadow: 0 2px 8px rgba(37, 211, 102, 0.2);
+<<<<<<< HEAD
+=======
 }
 
 /* route map toggle styles */
@@ -543,4 +586,5 @@ table tbody tr:active {
     padding: 12px;
     font-size: 12px;
   }
+>>>>>>> old-repo/main
 }

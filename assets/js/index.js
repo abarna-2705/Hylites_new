@@ -5,10 +5,15 @@ document.addEventListener('DOMContentLoaded', () => {
   playNextJingle();
 });
 
+<<<<<<< HEAD
+const API_URL = 'https://suburban.trackmytrain.in/config/devices/hylite-jingle/jingle-api.php';
+const JINGLES_DIR = 'https://suburban.trackmytrain.in/config/devices/hylite-jingle/jingles/';
+=======
 const suburbanBase = (window.SUBURBAN_BASE || 'https://suburban.trackmytrain.in').replace(/\/+$/, '');
 
 const API_URL = suburbanBase + '/config/devices/hylite-jingle/jingle-api.php';
 const JINGLES_DIR = suburbanBase + '/config/devices/hylite-jingle/jingles/';
+>>>>>>> old-repo/main
 const LOCAL_JINGLES_URL = 'assets/jingles/jingle_data.json';
 const LOCAL_JINGLES_DIR = 'assets/jingles/';
 const ENABLE_REMOTE_JINGLE_API = window.ENABLE_REMOTE_JINGLE_API === true;

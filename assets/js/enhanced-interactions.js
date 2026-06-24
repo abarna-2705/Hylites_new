@@ -80,7 +80,11 @@ function animateTableRows() {
 
     // Remove glow class first to cleanly restart the animation on table data updates
     row.classList.remove('row-glow-animate');
+<<<<<<< HEAD
+    
+=======
 
+>>>>>>> old-repo/main
     // Force browser reflow to trigger the keyframe glow animation
     void row.offsetWidth;
 
@@ -116,6 +120,10 @@ document.addEventListener('DOMContentLoaded', observeTableChanges);
 // Smooth Scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
+<<<<<<< HEAD
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+=======
     const href = this.getAttribute('href');
 
     // ✅ Skip if href is no longer a simple hash (e.g. was updated to a real URL)
@@ -123,6 +131,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
     e.preventDefault();
     const target = document.querySelector(href);
+>>>>>>> old-repo/main
     if (target) {
       target.scrollIntoView({
         behavior: 'smooth',

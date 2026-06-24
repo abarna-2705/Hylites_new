@@ -549,6 +549,8 @@ body.theme-carbon .custom-modal-btn.custom-cancel-btn {
   color: white;
 }
 
+<<<<<<< HEAD
+=======
 /* Women Safety Mode */
 .women-safety {
   position: fixed;
@@ -663,6 +665,7 @@ body.theme-carbon .custom-modal-btn.custom-cancel-btn {
 }
 
 
+>>>>>>> old-repo/main
 /* Skeleton Loader for Tables */
 .skeleton-row {
   animation: skeleton-loading 1.5s infinite ease-in-out;
@@ -1115,9 +1118,15 @@ body.theme-ocean .app-header {
 
 /* 4. Slate Carbon Theme (Dark Mode) */
 body.theme-carbon {
+<<<<<<< HEAD
+  --primary-color: #1770da;
+  --primary-gradient: linear-gradient(135deg, #6180d8fa 0%, #3d8db6 50%, #638be0 100%);
+  --bg-mobile: #0f172a;
+=======
   --primary-color: #d22b90;
   --primary-gradient: linear-gradient(135deg, #a6186f 0%, #af1a75 50%, #f657b4 100%);
   /* --bg-mobile: #0f172a; */
+>>>>>>> old-repo/main
   --card-bg: #1e293b;
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
@@ -1138,7 +1147,11 @@ body.theme-carbon .mobile-wrapper {
 }
 
 body.theme-carbon .app-header {
+<<<<<<< HEAD
+  background: linear-gradient(135deg, #090d16 0%, #151c2c 100%) !important;
+=======
   /* background: linear-gradient(135deg, #090d16 0%, #151c2c 100%) !important; */
+>>>>>>> old-repo/main
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
   border-bottom: 1px solid rgba(244, 63, 94, 0.2) !important;
 }
@@ -1186,7 +1199,11 @@ body.theme-carbon .results-dropdown li:hover {
 }
 
 body.theme-carbon .bottom-nav {
+<<<<<<< HEAD
+  background: #1e293b;
+=======
   /* background: #1e293b; */
+>>>>>>> old-repo/main
   border-top: 1px solid #334155;
 }
 
@@ -1606,6 +1623,10 @@ table thead tr,
 .confirm-btn,
 .quick-action-btn,
 .btn-primary,
+<<<<<<< HEAD
+.gps-fab,
+=======
+>>>>>>> old-repo/main
 .feed-header,
 .feed-badge,
 .start-dot-label,
@@ -1903,7 +1924,10 @@ body.theme-carbon .custom-modal-btn:active {
   background: #0f172a !important;
 }
 
+<<<<<<< HEAD
+=======
 /* Premium Cascading Glow-To-Bottom Table Animation */
+>>>>>>> old-repo/main
 @keyframes tableRowGlowPulse {
   0% {
     background-color: transparent;
@@ -1911,9 +1935,15 @@ body.theme-carbon .custom-modal-btn:active {
   }
 
   20% {
+<<<<<<< HEAD
+    background-color: rgba(var(--row-glow-rgb, 184, 28, 129), 0.08) !important;
+    box-shadow: inset 3px 0 0 rgba(var(--row-glow-rgb, 184, 28, 129), 0.6),
+      inset 0 0 10px rgba(var(--row-glow-rgb, 184, 28, 129), 0.12);
+=======
     background-color: rgba(var(--row-glow-rgb, 184, 28, 129), 0.24) !important;
     box-shadow: inset 5px 0 0 rgba(var(--row-glow-rgb, 184, 28, 129), 0.9),
       inset 0 0 15px rgba(var(--row-glow-rgb, 184, 28, 129), 0.25);
+>>>>>>> old-repo/main
   }
 
   100% {
@@ -1956,6 +1986,8 @@ body.theme-carbon .custom-modal-btn:active {
 .table-wrapper {
   padding-bottom: 100px !important;
 } */
+<<<<<<< HEAD
+=======
 
 /* Premium Dynamic Bubble Background */
 .bubble-bg-container {
@@ -1989,3 +2021,4 @@ body.theme-carbon .custom-modal-btn:active {
     border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
   }
 }
+>>>>>>> old-repo/main

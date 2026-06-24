@@ -49,17 +49,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+<<<<<<< HEAD
+  // Force all header back buttons to navigate to index.html instead of browser history back
+=======
   // Allow header back buttons to navigate to the previous page in browser history
+>>>>>>> old-repo/main
   const backButtons = document.querySelectorAll('.header-back-btn');
   backButtons.forEach(btn => {
     btn.removeAttribute('onclick');
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
+<<<<<<< HEAD
+      showLoader();
+      window.location.href = 'index.html';
+    });
+    if (btn.tagName.toLowerCase() === 'a') {
+      btn.href = 'index.html';
+=======
       window.history.back();
     });
     if (btn.tagName.toLowerCase() === 'a') {
       btn.href = 'javascript:void(0)';
+>>>>>>> old-repo/main
     }
   });
 
@@ -69,6 +81,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backBtn) {
       e.preventDefault();
       e.stopPropagation();
+<<<<<<< HEAD
+      showLoader();
+      window.location.href = 'index.html';
+    }
+  }, true);
+
+  // Automatically append ?nav=true to all index.html links inside bottom-nav and app-header to prevent landing redirect during tab navigations!
+  const indexLinks = document.querySelectorAll('a[href="index.html"]');
+  indexLinks.forEach(link => {
+    link.href = 'index.html?nav=true';
+  });
+=======
       window.history.back();
     }
   }, true);
@@ -193,6 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(updateDoodles);
     }
   }
+>>>>>>> old-repo/main
 });
 
 // Fix infinite loader issue and apply fresh theme when navigating back via browser "Back" button (bfcache)
@@ -527,6 +552,9 @@ document.addEventListener('click', (event) => {
   }
 }, true);
 
+<<<<<<< HEAD
+
+=======
 // Women Safety Mode Global Initialization
 function buildSmsLink(message) {
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
@@ -632,3 +660,4 @@ function initWomenSafetyMode() {
 document.addEventListener('DOMContentLoaded', () => {
   initWomenSafetyMode();
 });
+>>>>>>> old-repo/main

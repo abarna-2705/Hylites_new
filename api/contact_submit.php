@@ -7,7 +7,11 @@
  * SQL TABLE STRUCTURE (Run this SQL script in your MySQL Database first!):
  * =========================================================================
  * 
+<<<<<<< HEAD
+ * CREATE TABLE IF NOT EXISTS contact_complaints (
+=======
  * CREATE TABLE IF NOT EXISTS complaints_contact (
+>>>>>>> old-repo/main
  *     id INT AUTO_INCREMENT PRIMARY KEY,
  *     type ENUM('contact', 'complaint', 'suggestion') NOT NULL,
  *     name VARCHAR(100) NULL,
@@ -237,14 +241,21 @@ if (!empty($errors)) {
 // Load secure database credentials from configuration
 require_once __DIR__ . '/../config/secure_config.php';
 $db_host = DB_HOST;
+<<<<<<< HEAD
+=======
 $db_port = DB_PORT;
+>>>>>>> old-repo/main
 $db_name = DB_NAME;
 $db_user = DB_USER;
 $db_pass = DB_PASS;
 
 try {
     // Create PDO connection with prepared statement exceptions enabled
+<<<<<<< HEAD
+    $dsn = "mysql:host=$db_host;dbname=$db_name;charset=utf8mb4";
+=======
     $dsn = "mysql:host=$db_host;port=$db_port;dbname=$db_name;charset=utf8mb4";
+>>>>>>> old-repo/main
     $options = [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -254,7 +265,11 @@ try {
     $pdo = new PDO($dsn, $db_user, $db_pass, $options);
     
     // Prepare INSERT statement to protect against SQL injections
+<<<<<<< HEAD
+    $sql = "INSERT INTO contact_complaints (type, name, email, location, message, image_path) 
+=======
     $sql = "INSERT INTO complaints_contact (type, name, email, location, message, image_path) 
+>>>>>>> old-repo/main
             VALUES (:type, :name, :email, :location, :message, :image_path)";
             
     $stmt = $pdo->prepare($sql);
@@ -283,7 +298,11 @@ try {
     http_response_code(500);
     echo json_encode([
         "status" => "error",
+<<<<<<< HEAD
+        "message" => "Could not connect to the database or save your response. Please verify that your MySQL database configuration in 'api/contact_submit.php' matches your local credentials and the 'contact_complaints' table is successfully imported.",
+=======
         "message" => "Could not connect to the database or save your response. Please verify that your MySQL database configuration in 'api/contact_submit.php' matches your local credentials and the 'complaints_contact' table is successfully imported.",
+>>>>>>> old-repo/main
         "system_error" => $e->getCode() // Return safe error code, not raw query string
     ]);
 }

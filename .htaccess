@@ -2,6 +2,8 @@
 # HYLITES MMTS - Apache Security Configuration
 # ============================================
 
+<<<<<<< HEAD
+=======
 # Enable RewriteEngine
 <IfModule mod_rewrite.c>
     RewriteEngine On
@@ -15,10 +17,30 @@
     # RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 </IfModule>
 
+>>>>>>> old-repo/main
 # ============================================
 # Security Headers
 # ============================================
 <IfModule mod_headers.c>
+<<<<<<< HEAD
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+    Header always set Content-Security-Policy "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+    Header set Connection keep-alive
+</IfModule>
+
+# ============================================
+# URL Rewriting
+# ============================================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+=======
     # Prevent clickjacking
     Header always set X-Frame-Options "SAMEORIGIN"
     
@@ -45,32 +67,44 @@
     
     # HSTS (HTTP Strict Transport Security) - Uncomment after SSL is working
     # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+>>>>>>> old-repo/main
 </IfModule>
 
 # ============================================
 # Directory Protection
 # ============================================
+<<<<<<< HEAD
+Options -Indexes
+
+=======
 
 # Disable directory listing
 Options -Indexes
 
 # Prevent access to sensitive files
+>>>>>>> old-repo/main
 <FilesMatch "\.(env|log|ini|conf|bak|sql|py)$">
     Order allow,deny
     Deny from all
 </FilesMatch>
 
+<<<<<<< HEAD
+=======
 # Protect configuration files
+>>>>>>> old-repo/main
 <Files ".htaccess">
     Order allow,deny
     Deny from all
 </Files>
 
+<<<<<<< HEAD
+=======
 <Files "firebase-messaging-sw.js">
     Header set Service-Worker-Allowed "/"
 </Files>
 
 # Protect Python scripts from direct access
+>>>>>>> old-repo/main
 <FilesMatch "\.py$">
     Order allow,deny
     Deny from all
@@ -80,6 +114,12 @@ Options -Indexes
 # PHP Security Settings
 # ============================================
 <IfModule mod_php7.c>
+<<<<<<< HEAD
+    php_flag display_errors Off
+    php_flag display_startup_errors Off
+    php_flag log_errors On
+    php_value disable_functions "exec,passthru,shell_exec,system,proc_open,popen,parse_ini_file,show_source"
+=======
     # Disable PHP error display in production
     php_flag display_errors Off
     php_flag display_startup_errors Off
@@ -91,6 +131,7 @@ Options -Indexes
     php_value disable_functions "exec,passthru,shell_exec,system,proc_open,popen,parse_ini_file,show_source"
     
     # Session security
+>>>>>>> old-repo/main
     php_value session.cookie_httponly 1
     php_value session.cookie_secure 1
     php_value session.use_strict_mode 1
@@ -101,14 +142,22 @@ Options -Indexes
 # ============================================
 <IfModule mod_expires.c>
     ExpiresActive On
+<<<<<<< HEAD
+=======
     
     # Images
+>>>>>>> old-repo/main
     ExpiresByType image/jpeg "access plus 1 year"
     ExpiresByType image/png "access plus 1 year"
     ExpiresByType image/gif "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 1 year"
     ExpiresByType image/webp "access plus 1 year"
     ExpiresByType image/x-icon "access plus 1 year"
+<<<<<<< HEAD
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+=======
     
     # CSS and JavaScript
     ExpiresByType text/css "access plus 1 month"
@@ -116,15 +165,20 @@ Options -Indexes
     ExpiresByType application/javascript "access plus 1 month"
     
     # Fonts
+>>>>>>> old-repo/main
     ExpiresByType font/woff2 "access plus 1 year"
     ExpiresByType font/woff "access plus 1 year"
     ExpiresByType font/ttf "access plus 1 year"
     ExpiresByType application/font-woff2 "access plus 1 year"
+<<<<<<< HEAD
+    ExpiresByType application/json "access plus 5 minutes"
+=======
     
     # JSON data - short cache
     ExpiresByType application/json "access plus 5 minutes"
     
     # HTML - no cache
+>>>>>>> old-repo/main
     ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
@@ -136,6 +190,12 @@ Options -Indexes
 </IfModule>
 
 # ============================================
+<<<<<<< HEAD
+# Custom Error Pages
+# ============================================
+ErrorDocument 404 /404.html
+ErrorDocument 502 /502.html
+=======
 # Custom Error Pages (Optional)
 # ============================================
 ErrorDocument 404 /404.html
@@ -160,3 +220,4 @@ ErrorDocument 502 /502.html
 # 5. Adjust CSP if new external resources are added
 # 6. Update CORS settings in PHP files for production domain
 # ============================================
+>>>>>>> old-repo/main

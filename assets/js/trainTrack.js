@@ -137,10 +137,17 @@ document.addEventListener('DOMContentLoaded', () => {
         shouldScrollToTrain = true;
         fetchTrainData(trainNo);
 
+<<<<<<< HEAD
+        // Setup Polling (every 30 seconds)
+        refreshInterval = setInterval(() => {
+            fetchTrainData(trainNo);
+        }, 30000);
+=======
         // Setup Polling (every 10 seconds)
         refreshInterval = setInterval(() => {
             fetchTrainData(trainNo);
         }, 10000);
+>>>>>>> old-repo/main
 
         // Destination Popup State variables
         let pendingDestIndex = -1;
@@ -201,7 +208,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Open popup logic
                 pendingDestIndex = stnIndex;
                 const stationName = trainData.routes[stnIndex].nth;
+<<<<<<< HEAD
+                
+=======
 
+>>>>>>> old-repo/main
                 // Escape station name to prevent XSS
                 const escapeHtml = (text) => {
                     const div = document.createElement('div');
@@ -251,7 +262,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 selectedDestinationIndex = stnIndex;
                 announcedNextStop = currentLastStnIndex >= (stnIndex - 1);
                 announcedReached = false;
+<<<<<<< HEAD
+                
+=======
 
+>>>>>>> old-repo/main
                 sourceStation = 'Unknown';
                 if (trainData && trainData.routes && trainData.routes[currentLastStnIndex]) {
                     sourceStation = trainData.routes[currentLastStnIndex].nth;
@@ -348,8 +363,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 gpsPanel.classList.add('open');
                 // Optional: Hide FAB when panel is open if desired, but user asked to "replace/cover"
                 // The z-index handles covering, but we can also fade it out
+<<<<<<< HEAD
+                gpsBtn.style.opacity = '0';
+                gpsBtn.style.pointerEvents = 'none';
+=======
                 gpsBtn.style.opacity = '1';
                 gpsBtn.style.pointerEvents = 'auto';
+>>>>>>> old-repo/main
             } else {
                 gpsPanel.classList.remove('open');
                 gpsBtn.style.opacity = '1';
@@ -371,9 +391,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const handleDenial = (err) => {
                     const code = (err && typeof err === 'object') ? err.code : 0;
                     const msg = (err && typeof err === 'object') ? err.message : (err || "Unknown error");
+<<<<<<< HEAD
+                    
+                    console.warn(`Geolocation Error [${code}]: ${msg}`);
+                    
+=======
 
                     console.warn(`Geolocation Error [${code}]: ${msg}`);
 
+>>>>>>> old-repo/main
                     if (!isSilent) {
                         if (code === 1) { // PERMISSION_DENIED
                             alert("Location access is required. Please enable it in App Settings.");
@@ -383,7 +409,11 @@ document.addEventListener('DOMContentLoaded', () => {
                             alert("Could not get location. Please ensure GPS is enabled and you have a clear sky view.");
                         }
                     }
+<<<<<<< HEAD
+                    
+=======
 
+>>>>>>> old-repo/main
                     e.target.checked = false;
                     isInsideTrain = false;
                     let data = {
@@ -1260,7 +1290,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Status / Delay
         const delay = details.RTLT || "On Time";
         const statusStr = delay.toUpperCase();
+<<<<<<< HEAD
+        
+=======
 
+>>>>>>> old-repo/main
         // Compute hasStarted
         const firstStn = routes[0];
         const firstStnCode = firstStn ? firstStn.StnCode.toUpperCase() : "";
@@ -1374,6 +1408,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 2. Render Stations Timeline
         // Use a DocumentFragment to minimize DOM reflows
+<<<<<<< HEAD
+        const fragment = document.createDocumentFragment();
+        
+=======
         // Calculate nextIdx for weather badge placement
         let nextIdxLastStnName = (details.laststn && details.laststn !== '-') ? details.laststn : '';
         let nextIdxLastStnIndex = -1;
@@ -1394,13 +1432,18 @@ document.addEventListener('DOMContentLoaded', () => {
         // Use a DocumentFragment to minimize DOM reflows
         const fragment = document.createDocumentFragment();
 
+>>>>>>> old-repo/main
         // Helper function to escape HTML and prevent XSS
         const escapeHtml = (text) => {
             const div = document.createElement('div');
             div.textContent = text;
             return div.innerHTML;
         };
+<<<<<<< HEAD
+        
+=======
 
+>>>>>>> old-repo/main
         let lastStnName = (details.laststn && details.laststn !== "-") ? details.laststn : "";
         let lastStnIndex = -1;
 
@@ -1486,7 +1529,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const destBtnHtml = showDestBtn ? `<img src="${destImgSrc}" class="${destBtnClass}" data-index="${index}" alt="Set Destination">` : '';
 
             const isLast = index === routes.length - 1;
+<<<<<<< HEAD
+            
+=======
 
+>>>>>>> old-repo/main
             // Escape station name to prevent XSS
             const safeStationName = escapeHtml(route.nth);
 
@@ -1494,10 +1541,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="station-dot">${isLast ? '<span class="end-dot-label">END</span>' : ''}</div>
                     <div class="station-content">
                         <div class="stn-header">
+<<<<<<< HEAD
+                            <div class="stn-name">${index + 1}. ${safeStationName}</div>
+=======
                             <div class="stn-name-wrap" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1;">
                                 <div class="stn-name">${index + 1}. ${safeStationName}</div>
                                 <div id="weather-badge-${index}" class="weather-badge station-weather-badge" style="display:none; margin: 0; padding: 0; font-size: 11px; background: none; border: none; font-weight: ${index === nextIdx ? 'bold' : 'normal'}; color: ${index === nextIdx ? 'var(--primary-color)' : 'var(--text-muted)'};"></div>
                             </div>
+>>>>>>> old-repo/main
                             ${destBtnHtml}
                         </div>
                         <div class="stn-meta">
@@ -1554,7 +1605,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (directionsContainer && routes.length > 0) {
             let trainNo = localStorage.getItem('trainno');
             let destIdx = selectedDestinationIndex;
+<<<<<<< HEAD
+            const mapUrl = `map.html?trainno=${trainNo}${destIdx >= 0 ? `&destidx=${destIdx}` : ''}`;
+=======
             const mapUrl = `map.php?trainno=${trainNo}${destIdx >= 0 ? `&destidx=${destIdx}` : ''}`;
+>>>>>>> old-repo/main
 
             directionsContainer.innerHTML = `
                 <button class="get-directions-btn" onclick="window.location.href='${mapUrl}'" style="background-color: var(--primary-color, #b81c81); color: white; border: none; padding: 4px 12px; border-radius: 15px; font-size: 10px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
@@ -1562,6 +1617,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 </button>
             `;
         }
+<<<<<<< HEAD
+    }
+
+=======
         updateWeatherBadge(data);
     }
 
@@ -1668,6 +1727,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
+>>>>>>> old-repo/main
     function updateTrainPosition(data, shouldScroll = false) {
         const details = data.details;
         const routes = data.routes;
@@ -1837,7 +1897,11 @@ document.addEventListener('DOMContentLoaded', () => {
             // Check if arrived at or passed destination
             if (lastStnIndex >= selectedDestinationIndex && !announcedReached) {
                 // Play reached destination audio
+<<<<<<< HEAD
+                destinationAudioReached.play().catch(e => {});
+=======
                 destinationAudioReached.play().catch(e => { });
+>>>>>>> old-repo/main
 
                 if ("Notification" in window && Notification.permission === "granted") {
                     const destName = trainData.routes[selectedDestinationIndex].nth;
@@ -1868,7 +1932,11 @@ document.addEventListener('DOMContentLoaded', () => {
             // Check if arrived at station NEXT TO destination (destination - 1)
             else if (lastStnIndex === selectedDestinationIndex - 1 && !announcedNextStop) {
                 // Play next stop audio
+<<<<<<< HEAD
+                destinationAudioNextStop.play().catch(e => {});
+=======
                 destinationAudioNextStop.play().catch(e => { });
+>>>>>>> old-repo/main
 
                 if ("Notification" in window && Notification.permission === "granted") {
                     const destName = trainData.routes[selectedDestinationIndex].nth;
@@ -1930,6 +1998,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const getShareContent = () => {
             const trainNo = localStorage.getItem('trainno') || "";
             const trainName = document.getElementById('train-name')?.innerText || "";
+<<<<<<< HEAD
+            const url = `http://hylites.trackmytrain.in/trainTrackredirect.php?trainNumber=${trainNo}`;
+            const text = `Check out the live status of Train ${trainNo} ${trainName}: ${url}`;
+            return { text, url, trainNo, trainName };  
+        };
+
+        const whatsappBtn = document.getElementById('share-whatsapp');
+        if (whatsappBtn) { 
+=======
             const protocol = window.location.protocol;
             const url = `${protocol}//hylites.trackmytrain.in/trainTrackredirect.php?trainNumber=${trainNo}`;
             const text = `Check out the live status of Train ${trainNo} ${trainName}: ${url}`;
@@ -1938,6 +2015,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const whatsappBtn = document.getElementById('share-whatsapp');
         if (whatsappBtn) {
+>>>>>>> old-repo/main
             whatsappBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 const { text } = getShareContent();
@@ -1952,7 +2030,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 e.preventDefault();
                 copyToClipboard(true);
             });
+<<<<<<< HEAD
+        } 
+=======
         }
+>>>>>>> old-repo/main
 
         function copyToClipboard(showAlert = false) {
             const { url, trainNo, trainName } = getShareContent();
@@ -1965,3 +2047,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
+<<<<<<< HEAD
+ 
+=======
+>>>>>>> old-repo/main

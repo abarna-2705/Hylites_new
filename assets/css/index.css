@@ -221,6 +221,8 @@ body.theme-carbon .dashboard-card {
 
 body.theme-carbon .dashboard-card:hover {
   box-shadow: var(--shadow-md), 0 0 0 1.5px rgba(255, 255, 255, 0.2) inset;
+<<<<<<< HEAD
+=======
 }
 
 /* Women Safety Mode */
@@ -330,4 +332,5 @@ body.theme-carbon .dashboard-card:hover {
     padding: 12px;
     font-size: 12px;
   }
+>>>>>>> old-repo/main
 }

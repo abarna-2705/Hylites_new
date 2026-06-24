@@ -7,11 +7,19 @@
 **Change:**
 ```javascript
 // OLD (HTTP hardcoded):
+<<<<<<< HEAD
+const url = `http://hylites.trackmytrain.in/trainTrack.php?trainNumber=${trainNo}`;
+
+// NEW (Protocol-relative):
+const protocol = window.location.protocol;
+const url = `${protocol}//hylites.trackmytrain.in/trainTrack.php?trainNumber=${trainNo}`;
+=======
 const url = `http://hylites.trackmytrain.in/trainTrackredirect.php?trainNumber=${trainNo}`;
 
 // NEW (Protocol-relative):
 const protocol = window.location.protocol;
 const url = `${protocol}//hylites.trackmytrain.in/trainTrackredirect.php?trainNumber=${trainNo}`;
+>>>>>>> old-repo/main
 ```
 **Result:** Share URLs now work on both HTTP and HTTPS without browser blocking
 
@@ -24,10 +32,15 @@ const url = `${protocol}//hylites.trackmytrain.in/trainTrackredirect.php?trainNu
 // OLD (Absolute paths):
 $p = '/www/wwwroot/suburban.trackmytrain.in/config/devices/cancelled_train/today_cancelled_trains.json';
 
+<<<<<<< HEAD
+// NEW (Remote API calls):
+$apiUrl = 'https://suburban.trackmytrain.in/config/devices/cancelled_train/today_cancelled_trains.json';
+=======
 $suburbanBase = rtrim(getenv('SURBAN_ORIGINS') ?: 'https://suburban.trackmytrain.in', '/');
 
 // NEW (Remote API calls):
 $apiUrl = $suburbanBase . '/config/devices/cancelled_train/today_cancelled_trains.json';
+>>>>>>> old-repo/main
 $response = @file_get_contents($apiUrl);
 ```
 **Result:** Works on any server, not dependent on specific file structure
