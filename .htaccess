@@ -1,0 +1,162 @@
+# ============================================
+# HYLITES MMTS - Apache Security Configuration
+# ============================================
+
+# Enable RewriteEngine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Force HTTPS (Uncomment when SSL is installed)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Redirect www to non-www (or vice versa)
+    # RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+    # RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+</IfModule>
+
+# ============================================
+# Security Headers
+# ============================================
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    
+    # Prevent MIME-type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # Enable XSS protection
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Referrer Policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Permissions Policy (restrict features)
+    Header always set Permissions-Policy "geolocation=(self), microphone=(), camera=(), payment=()"
+    
+    # Content Security Policy (Adjust as needed)
+    # Note: 'unsafe-inline' and 'unsafe-eval' are needed for current code
+    # Consider refactoring to remove these in future
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://suburban.trackmytrain.in https://*.googleapis.com https://*.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://suburban.trackmytrain.in https://wa.me https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://fcm.googleapis.com https://firebase.googleapis.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-ancestors 'self';"
+    
+    # Remove sensitive server information
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+    
+    # HSTS (HTTP Strict Transport Security) - Uncomment after SSL is working
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+</IfModule>
+
+# ============================================
+# Directory Protection
+# ============================================
+
+# Disable directory listing
+Options -Indexes
+
+# Prevent access to sensitive files
+<FilesMatch "\.(env|log|ini|conf|bak|sql|py)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect configuration files
+<Files ".htaccess">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "firebase-messaging-sw.js">
+    Header set Service-Worker-Allowed "/"
+</Files>
+
+# Protect Python scripts from direct access
+<FilesMatch "\.py$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ============================================
+# PHP Security Settings
+# ============================================
+<IfModule mod_php7.c>
+    # Disable PHP error display in production
+    php_flag display_errors Off
+    php_flag display_startup_errors Off
+    
+    # Enable error logging
+    php_flag log_errors On
+    
+    # Disable dangerous functions (curl_exec and curl_multi_exec removed - needed for API proxying)
+    php_value disable_functions "exec,passthru,shell_exec,system,proc_open,popen,parse_ini_file,show_source"
+    
+    # Session security
+    php_value session.cookie_httponly 1
+    php_value session.cookie_secure 1
+    php_value session.use_strict_mode 1
+</IfModule>
+
+# ============================================
+# Cache Control
+# ============================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Images
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    
+    # CSS and JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    
+    # Fonts
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+    
+    # JSON data - short cache
+    ExpiresByType application/json "access plus 5 minutes"
+    
+    # HTML - no cache
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# ============================================
+# Compression
+# ============================================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# ============================================
+# Custom Error Pages (Optional)
+# ============================================
+ErrorDocument 404 /404.html
+ErrorDocument 502 /502.html
+
+# ============================================
+# Performance Optimization
+# ============================================
+
+# Enable Keep-Alive
+<IfModule mod_headers.c>
+    Header set Connection keep-alive
+</IfModule>
+
+# ============================================
+# NOTES FOR DEPLOYMENT:
+# ============================================
+# 1. Uncomment HTTPS redirect after SSL certificate is installed
+# 2. Uncomment HSTS header after HTTPS is fully working
+# 3. Test thoroughly after enabling each security feature
+# 4. Monitor error logs for any blocked requests
+# 5. Adjust CSP if new external resources are added
+# 6. Update CORS settings in PHP files for production domain
+# ============================================

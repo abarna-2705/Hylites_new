@@ -1,0 +1,57 @@
+{
+    "train_number": "47195",
+    "start_station": "LINGAMPALLI",
+    "start_station_code": "LPI",
+    "end_station": "SECUNDERBAD",
+    "end_station_code": "SC",
+    "route_stations": [
+        {
+            "station_name": "LINGAMPALLI",
+            "station_code": "LPI"
+        },
+        {
+            "station_name": "CHANDA NAGAR",
+            "station_code": "CDNR"
+        },
+        {
+            "station_name": "HAFEZPET",
+            "station_code": "HFZ"
+        },
+        {
+            "station_name": "HITECH CITY",
+            "station_code": "HTCY"
+        },
+        {
+            "station_name": "BORABANDA",
+            "station_code": "BRBD"
+        },
+        {
+            "station_name": "BHARAT NAGAR",
+            "station_code": "BTNR"
+        },
+        {
+            "station_name": "FATEHNAGAR",
+            "station_code": "FNB"
+        },
+        {
+            "station_name": "NATURE CURE HOSPITAL",
+            "station_code": "NCHS"
+        },
+        {
+            "station_name": "BEGUMPET",
+            "station_code": "BMT"
+        },
+        {
+            "station_name": "SANJEEVIAH PARK",
+            "station_code": "SJVP"
+        },
+        {
+            "station_name": "JAMES STREET",
+            "station_code": "JET"
+        },
+        {
+            "station_name": "SECUNDERBAD",
+            "station_code": "SC"
+        }
+    ]
+}

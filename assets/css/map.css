@@ -1,0 +1,276 @@
+/* map.css */
+
+.map-content {
+    padding: 0 !important;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    flex: 1;
+    z-index: 10;
+}
+
+.train-info-banner {
+    position: absolute;
+    top: 70px;
+    left: 12px;
+    right: 12px;
+    background: var(--card-bg);
+    opacity: 0.96;
+    padding: 12px 16px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(var(--row-glow-rgb), 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.train-title-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.train-no-badge {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.train-no-badge i {
+    margin-right: 4px;
+}
+
+.train-name-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-main);
+    background: rgba(var(--row-glow-rgb), 0.08);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(var(--row-glow-rgb), 0.2);
+}
+
+.train-details-row {
+    margin-top: 4px;
+    background: rgba(var(--row-glow-rgb), 0.04);
+    padding: 8px 12px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.last-station-title {
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 12px;
+}
+
+.last-station-highlight {
+    color: var(--primary-color);
+}
+
+.station-time-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.station-time-stats span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+
+
+.end-dot-label {
+    position: absolute;
+    top: 65px;
+    background: #dc2626;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.start-dot-label {
+    position: absolute;
+    top: 20px;
+    background: #183698;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.station-tooltip {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-weight: bold;
+    color: #2f972f !important;
+    font-size: 14px;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.station-tooltip .stn-name {
+    font-size: 13px;
+    font-weight: bold;
+    display: block;
+    margin-top: 4px;
+}
+
+.station-tooltip.crossed {
+    color: #ef4444 !important;
+}
+
+.station-tooltip::before {
+    display: none !important;
+}
+
+.pulsing-train-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pulsing-train {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: var(--primary-color);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(177, 31, 129, 0.5);
+    transition: transform 1s linear;
+}
+
+.pulsing-train.late {
+    background: #ef4444 !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.6) !important;
+}
+
+.pulsing-train.ontime,
+.pulsing-train.early {
+    background: #22c55e !important;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.6) !important;
+}
+
+.pulsing-train i {
+    color: #fff;
+    font-size: 18px;
+    animation: train-pulse 2s infinite;
+}
+
+@keyframes train-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.85;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Ensure the loader fits securely in map container */
+#loader-main {
+    position: absolute !important;
+    z-index: 5000;
+}
+
+/* Carbon theme specific Leaflet adaptations */
+body.theme-carbon #map {
+    filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+body.theme-carbon .leaflet-container {
+    background: #0f172a !important;
+}
+
+/* Revert inverted state for markers, images, tooltips so they maintain exact premium colors */
+body.theme-carbon .leaflet-marker-icon,
+body.theme-carbon .leaflet-marker-shadow,
+body.theme-carbon .leaflet-popup-content-wrapper,
+body.theme-carbon .leaflet-popup-tip,
+body.theme-carbon .leaflet-tooltip {
+    filter: invert(90%) hue-rotate(180deg) brightness(105%) contrast(110%);
+}
+
+body.theme-carbon .leaflet-control-zoom-in,
+body.theme-carbon .leaflet-control-zoom-out,
+body.theme-carbon .leaflet-control-attribution {
+    filter: invert(90%) hue-rotate(180deg);
+}
+
+/* Delay status badge styled same as in train track */
+.last-station-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 2px;
+}
+
+.tracker-delay-status {
+    font-weight: 700;
+    border-radius: 20px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.tracker-delay-status.ontime {
+    color: #10b981;
+}
+
+.tracker-delay-status.late {
+    color: #ef4444;
+}
+
+.tracker-delay-status.early,
+.tracker-delay-status.future-start {
+    color: var(--primary-color);
+    background: rgba(var(--row-glow-rgb, 184, 28, 129), 0.12);
+    border: 1.5px solid rgba(var(--row-glow-rgb, 184, 28, 129), 0.25);
+}
+
+.women-safety{
+    display: none;
+}

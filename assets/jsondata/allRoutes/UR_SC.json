@@ -1,0 +1,65 @@
+{
+    "train_number": "47252",
+    "start_station": "UMDANAGAR",
+    "start_station_code": "UR",
+    "end_station": "SECUNDERABAD",
+    "end_station_code": "SC",
+    "route_stations": [
+        {
+            "station_name": "UMDANAGAR",
+            "station_code": "UR"
+        },
+        {
+            "station_name": "BUDVEL",
+            "station_code": "BDVL"
+        },
+        {
+            "station_name": "NPA SHIVARAMPALLI",
+            "station_code": "NSVP"
+        },
+        {
+            "station_name": "FALAKNUMA",
+            "station_code": "FM"
+        },
+        {
+            "station_name": "HUPPUGUDA",
+            "station_code": "HPG"
+        },
+        {
+            "station_name": "YAKUTPURA",
+            "station_code": "YKA"
+        },
+        {
+            "station_name": "DADIRPURA",
+            "station_code": "DQR"
+        },
+        {
+            "station_name": "MALAKPET",
+            "station_code": "MXT"
+        },
+        {
+            "station_name": "KACHEGUDA",
+            "station_code": "KCG"
+        },
+        {
+            "station_name": "VIDYANAGAR",
+            "station_code": "VAR"
+        },
+        {
+            "station_name": "JAMAI OSMANIA",
+            "station_code": "JOO"
+        },
+        {
+            "station_name": "ARTS COLLEGE",
+            "station_code": "ATC"
+        },
+        {
+            "station_name": "SITAFALMANDI",
+            "station_code": "STPD"
+        },
+        {
+            "station_name": "SECUNDERABAD",
+            "station_code": "SC"
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+{
+    "train_number": "47235",
+    "start_station": "GHATKESAR",
+    "start_station_code": "GT",
+    "end_station": "SANATHNAGAR",
+    "end_station_code": "SNF",
+    "route_stations": [
+        {
+            "station_name": "GHATKESAR",
+            "station_code": "GT"
+        },
+        {
+            "station_name": "CHARLAPALLI",
+            "station_code": "CHZ"
+        },
+        {
+            "station_name": "NEREDMET HALT",
+            "station_code": "NRDMT"
+        },
+        {
+            "station_name": "AMMUGUDA",
+            "station_code": "AMQ"
+        },
+        {
+            "station_name": "BHUDEVINAGAR HALT",
+            "station_code": "BHDNG"
+        },
+        {
+            "station_name": "SUCHITRA CENTRE",
+            "station_code": "SCHTC"
+        },
+        {
+            "station_name": "FEROZGUDA",
+            "station_code": "FRZGD"
+        },
+        {
+            "station_name": "SANATHNAGAR",
+            "station_code": "SNF"
+        }
+    ]
+}
