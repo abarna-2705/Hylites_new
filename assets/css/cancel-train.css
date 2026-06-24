@@ -1,0 +1,122 @@
+.cancel-mobile-wrapper {
+    position: relative;
+}
+
+.cancel-header-spacer {
+    width: 24px;
+}
+
+.cancel-date-bar {
+    background: var(--card-bg, #ffffff);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(var(--row-glow-rgb, 184, 28, 129), 0.15);
+    position: sticky;
+    top: 54px;
+    z-index: 10;
+    box-shadow: var(--shadow-xl); 
+} 
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--primary-gradient);
+    padding: 10px 15px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: #64748b;
+    display: none;
+}
+
+
+.cancel-time-text {
+    font-size: 14px;
+    color: var(--primary-color);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.cancel-date-text {
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+.cancel-app-content {
+    flex: 1;
+    padding: 0 5px;
+}
+
+.cancel-loading-cell {
+    text-align: center;
+    padding: 30px;
+}
+
+.cancel-spinner {
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+    border-top-color: var(--primary-color);
+    margin: 0 auto 10px;
+}
+
+.cancel-success-icon {
+    font-size: 3rem;
+    color: #22c55e;
+    margin-bottom: 15px;
+}
+
+.cancel-success-title {
+    color: #334155;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.cancel-success-text {
+    font-size: 0.9rem;
+}
+
+.cancel-jingle-container {
+    display: none;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.cancel-footer {
+    margin-top: auto;
+}
+
+/* Carbon Slate (Dark Mode) Overrides */
+body.theme-carbon .cancel-date-bar {
+    border-bottom: 1px solid #334155 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}

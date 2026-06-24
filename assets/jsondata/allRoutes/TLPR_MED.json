@@ -1,0 +1,113 @@
+{
+    "train_number": "47227",
+    "start_station": "TELLAPUR Jn",
+    "start_station_code": "TLPR",
+    "end_station": "MEDCHAL",
+    "end_station_code": "MED",
+    "route_stations": [
+        {
+            "station_name": "TELLAPUR",
+            "station_code": "TLPR"
+        },
+        {
+            "station_name": "LINGAMPALLI",
+            "station_code": "LPI"
+        },
+        {
+            "station_name": "CHANDA NAGAR",
+            "station_code": "CDNR"
+        },
+        {
+            "station_name": "HAFEZPET",
+            "station_code": "HFZ"
+        },
+        {
+            "station_name": "HITECH CITY",
+            "station_code": "HTCY"
+        },
+        {
+            "station_name": "BORABANDA",
+            "station_code": "BRBD"
+        },
+        {
+            "station_name": "BHARAT NAGAR",
+            "station_code": "BTNR"
+        },
+        {
+            "station_name": "FATEHNAGAR",
+            "station_code": "FNB"
+        },
+        {
+            "station_name": "NATURE CURE HOSPITAL",
+            "station_code": "NCHS"
+        },
+        {
+            "station_name": "BEGUMPET",
+            "station_code": "BMT"
+        },
+        {
+            "station_name": "SANJEEVIAH PARK",
+            "station_code": "SJVP"
+        },
+        {
+            "station_name": "JAMES STREET",
+            "station_code": "JET"
+        },
+        {
+            "station_name": "SECUNDERBAD",
+            "station_code": "SC"
+        },
+        {
+            "station_name": "LALLAGUDA GATE",
+            "station_code": "LGDH"
+        },
+        {
+            "station_name": "MALKAJGIRI",
+            "station_code": "MJF"
+        },
+        {
+            "station_name": "DAYANANDNAGAR",
+            "station_code": "DYE"
+        },
+        {
+            "station_name": "SAFILGUDA",
+            "station_code": "SFX"
+        },
+        {
+            "station_name": "R.K.PURAM",
+            "station_code": "RKO"
+        },
+        {
+            "station_name": "AMMUGUDA",
+            "station_code": "AMQ"
+        },
+        {
+            "station_name": "CAVALRY BARACKS",
+            "station_code": "CVB"
+        },
+        {
+            "station_name": "ALWAL",
+            "station_code": "ALW"
+        },
+        {
+            "station_name": "BOLARUM BAZAR",
+            "station_code": "BOZ"
+        },
+        {
+            "station_name": "BOLARUM",
+            "station_code": "BMO"
+        },
+        {
+            "station_name": "GUNDLA POCHAMPALLI",
+            "station_code": "GDPL"
+        },
+        {
+            "station_name": "GOWDAVALLI",
+            "station_code": "GWV"
+        },
+        {
+            "station_name": "MEDCHAL",
+            "station_code": "MED"
+        }
+    ]
+}

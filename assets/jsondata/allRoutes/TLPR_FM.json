@@ -1,0 +1,101 @@
+{
+    "train_number": "47212",
+    "start_station": "TELLAPUR",
+    "start_station_code": "TLPR",
+    "end_station": "FALAKNUMA",
+    "end_station_code": "FM",
+    "route_stations": [
+        {
+            "station_name": "TELLAPUR",
+            "station_code": "TLPR"
+        },
+        {
+            "station_name": "LINGAMPALLI",
+            "station_code": "LPI"
+        },
+        {
+            "station_name": "CHANDA NAGAR",
+            "station_code": "CDNR"
+        },
+        {
+            "station_name": "HAFEZPET",
+            "station_code": "HFZ"
+        },
+        {
+            "station_name": "HITECH CITY",
+            "station_code": "HTCY"
+        },
+        {
+            "station_name": "BORABANDA",
+            "station_code": "BRBD"
+        },
+        {
+            "station_name": "BHARAT NAGAR",
+            "station_code": "BTNR"
+        },
+        {
+            "station_name": "FATEHNAGAR",
+            "station_code": "FNB"
+        },
+        {
+            "station_name": "NATURE CURE HOSPITAL",
+            "station_code": "NCHS"
+        },
+        {
+            "station_name": "BEGUMPET",
+            "station_code": "BMT"
+        },
+        {
+            "station_name": "SANJEEVIAH PARK",
+            "station_code": "SJVP"
+        },
+        {
+            "station_name": "JAMES STREET",
+            "station_code": "JET"
+        },
+        {
+            "station_name": "SECUNDERBAD",
+            "station_code": "SC"
+        },
+        {
+            "station_name": "SITAFALMANDI",
+            "station_code": "STPD"
+        },
+        {
+            "station_name": "ARTS COLLEGE",
+            "station_code": "ATC"
+        },
+        {
+            "station_name": "JAMAI OSMANIA",
+            "station_code": "JOO"
+        },
+        {
+            "station_name": "VIDYANAGAR",
+            "station_code": "VAR"
+        },
+        {
+            "station_name": "KACHEGUDA",
+            "station_code": "KCG"
+        },
+        {
+            "station_name": "MALAKPET",
+            "station_code": "MXT"
+        },
+        {
+            "station_name": "DEBIRPURA",
+            "station_code": "DQR"
+        },
+        {
+            "station_name": "YAKUTPURA",
+            "station_code": "YKA"
+        },
+        {
+            "station_name": "HUPPUGUDA",
+            "station_code": "HPG"
+        },
+        {
+            "station_name": "FALAKNUMA",
+            "station_code": "FM"
+        }
+    ]
+}
